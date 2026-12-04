@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Log Book Ambulans | SIMRS</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <a class="brand" href="#" aria-label="SIMRS, beranda">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span><strong>simrs</strong><small>LAYANAN TERPADU</small></span>
+        </a>
+        <div class="nav-caption">MENU UTAMA</div>
+        <nav class="navigation">
+          <a class="nav-item" href="#dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Dashboard</a>
+          <a class="nav-item active" href="#log-book" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Log Book Ambulans</a>
+          <a class="nav-item" href="#permintaan"><span class="nav-icon" aria-hidden="true">＋</span>Permintaan Ambulans</a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <strong>Siaga melayani</strong>
+          <p>Catat setiap panggilan dan koordinasi keberangkatan dengan rapi.</p>
+        </div>
+        <div class="sidebar-footer"><span class="status-dot"></span> Sistem demo aktif</div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <div class="breadcrumbs">IGD <span>/</span> Ambulans</div>
+          <div class="user-menu"><span class="user-avatar">IG</span><span class="user-name">Petugas IGD</span><span class="chevron">⌄</span></div>
+        </header>
+
+        <section class="page-content" id="log-book">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> INSTALASI GAWAT DARURAT</div>
+              <h1>Log Book Ambulans</h1>
+              <p class="page-subtitle">Pantau panggilan dan waktu kepastian keberangkatan ambulans.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button button-outline" id="open-request" type="button"><span aria-hidden="true">↗</span> Form Permintaan Ambulans <span class="button-tag">DRM 80</span></button>
+              <button class="button button-primary" id="open-add" type="button"><span class="plus">＋</span> Tambah Data</button>
+            </div>
+          </div>
+
+          <div class="draft-notice" role="note"><span class="notice-icon" aria-hidden="true">ⓘ</span><span><strong>Draf — menunggu template resmi DRM 80</strong><br>Form permintaan ambulans ini hanya untuk keperluan demo.</span></div>
+          <div id="storage-message" class="storage-message" role="status" hidden></div>
+
+          <section class="stats-grid" aria-label="Ringkasan log ambulans">
+            <article class="stat-card">
+              <div class="stat-icon icon-blue" aria-hidden="true">▤</div>
+              <div><span class="stat-label">Total panggilan</span><strong class="stat-value" id="stat-total">0</strong><span class="stat-hint">Pada rentang tanggal ini</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon icon-amber" aria-hidden="true">◷</div>
+              <div><span class="stat-label">Menunggu kepastian</span><strong class="stat-value" id="stat-pending">0</strong><span class="stat-hint">Belum ada waktu berangkat</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon icon-green" aria-hidden="true">✓</div>
+              <div><span class="stat-label">Panggilan hari ini</span><strong class="stat-value" id="stat-today">0</strong><span class="stat-hint">Berdasarkan tanggal telepon</span></div>
+            </article>
+          </section>
+
+          <section class="panel filter-panel" aria-labelledby="filter-title">
+            <div class="panel-heading filter-heading"><div><h2 id="filter-title">Filter Log</h2><p>Pilih rentang tanggal telepon yang ingin ditampilkan.</p></div><span class="filter-symbol" aria-hidden="true">☷</span></div>
+            <form id="filter-form" class="filter-form" novalidate>
+              <label class="field"><span>Mulai</span><input id="filter-start" name="start" type="date"></label>
+              <span class="date-separator" aria-hidden="true">—</span>
+              <label class="field"><span>Akhir</span><input id="filter-end" name="end" type="date"></label>
+              <div class="filter-actions"><button class="button button-primary" type="submit">Terapkan Filter</button><button class="button button-quiet" id="reset-filter" type="button">Atur ulang</button></div>
+            </form>
+            <p class="validation-message" id="filter-error" role="alert" hidden></p>
+          </section>
+
+          <section class="panel table-panel" aria-labelledby="table-title">
+            <div class="table-panel-heading">
+              <div><h2 id="table-title">Riwayat Panggilan</h2><p id="result-summary">Daftar waktu telepon dan kepastian keberangkatan ambulans.</p></div>
+              <span class="record-count" id="record-count">0 data</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">No.</th><th scope="col">Tanggal &amp; Jam Telepon</th><th scope="col">Tanggal &amp; Jam Kepastian Berangkat</th><th scope="col">Aksi</th></tr></thead>
+                <tbody id="log-rows"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="empty-state" hidden><span class="empty-icon" aria-hidden="true">▤</span><strong>Belum ada data pada rentang ini</strong><p>Coba ubah filter tanggal atau tambahkan catatan panggilan baru.</p><button class="button button-outline" id="empty-add" type="button">＋ Tambah Data</button></div>
+            <div class="table-footer"><span>Data demo tersimpan di perangkat ini.</span><span class="privacy-lock" aria-hidden="true">⌑</span></div>
+          </section>
+          <footer class="page-footer">SIMRS <span>•</span> Prototipe Log Book Ambulans</footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="dialog" id="entry-dialog" aria-labelledby="entry-dialog-title">
+      <form class="dialog-form" id="entry-form" novalidate>
+        <div class="dialog-header"><div><span class="dialog-kicker">LOG BOOK AMBULANS</span><h2 id="entry-dialog-title">Tambah Data</h2></div><button class="icon-button" type="button" data-close="entry-dialog" aria-label="Tutup">×</button></div>
+        <p class="dialog-intro">Catat waktu panggilan masuk. Waktu kepastian berangkat dapat dilengkapi nanti.</p>
+        <label class="field"><span>Tanggal &amp; Jam Telepon <b>*</b></span><input id="call-time" name="callTime" type="datetime-local" required><small>Wajib diisi sebagai waktu panggilan diterima.</small></label>
+        <label class="field"><span>Tanggal &amp; Jam Kepastian Berangkat <em>(opsional)</em></span><input id="departure-time" name="departureTime" type="datetime-local"><small>Boleh dikosongkan dan dilengkapi melalui aksi Edit.</small></label>
+        <p class="form-error" id="entry-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="button button-quiet" type="button" data-close="entry-dialog">Batal</button><button class="button button-primary" type="submit">Simpan Data</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="detail-dialog" aria-labelledby="detail-dialog-title">
+      <div class="dialog-form">
+        <div class="dialog-header"><div><span class="dialog-kicker">RINCIAN PANGGILAN</span><h2 id="detail-dialog-title">Detail Data</h2></div><button class="icon-button" type="button" data-close="detail-dialog" aria-label="Tutup">×</button></div>
+        <p class="dialog-intro">Informasi waktu panggilan dan keberangkatan ambulans.</p>
+        <div class="detail-list"><div><span>Nomor entri</span><strong id="detail-number">—</strong></div><div><span>Tanggal &amp; Jam Telepon</span><strong id="detail-call">—</strong></div><div><span>Tanggal &amp; Jam Kepastian Berangkat</span><strong id="detail-departure">—</strong></div><div><span>Status</span><strong id="detail-status">—</strong></div></div>
+        <div class="dialog-actions"><button class="button button-quiet" type="button" data-close="detail-dialog">Tutup</button><button class="button button-primary" id="detail-edit" type="button">Edit Data</button></div>
+      </div>
+    </dialog>
+
+    <dialog class="dialog request-dialog" id="request-dialog" aria-labelledby="request-dialog-title">
+      <form class="dialog-form" id="request-form" novalidate>
+        <div class="dialog-header"><div><span class="dialog-kicker">FORM PERMINTAAN AMBULANS</span><h2 id="request-dialog-title">Permintaan Ambulans</h2></div><button class="icon-button" type="button" data-close="request-dialog" aria-label="Tutup">×</button></div>
+        <div class="draft-label"><span aria-hidden="true">◷</span> Draf — menunggu template resmi DRM 80</div>
+        <p class="dialog-intro">Formulir demo untuk membantu pencatatan informasi permintaan.</p>
+        <div class="form-grid">
+          <label class="field field-full"><span>Nama Pemohon atau Unit <b>*</b></span><input name="requester" required placeholder="Contoh: Ruang Kenanga / Nama pemohon"></label>
+          <label class="field"><span>Kontak <b>*</b></span><input name="contact" required type="tel" placeholder="Nomor telepon yang dapat dihubungi"></label>
+          <label class="field"><span>Lokasi Penjemputan <b>*</b></span><input name="pickup" required placeholder="Alamat / nama lokasi"></label>
+          <label class="field field-full"><span>Tujuan <b>*</b></span><input name="destination" required placeholder="Tujuan pengantaran"></label>
+          <label class="field field-full"><span>Catatan</span><textarea name="notes" rows="3" placeholder="Informasi tambahan (opsional)"></textarea></label>
+        </div>
+        <p class="form-error" id="request-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="button button-quiet" type="button" data-close="request-dialog">Batal</button><button class="button button-primary" type="submit">Simpan Draf</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
