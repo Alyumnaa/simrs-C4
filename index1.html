@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203B37">
+  <title>Morning Report IGD | RS ITS</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="dashboard-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Morning Report IGD beranda">
+        <span class="brand-mark" aria-hidden="true">IGD</span>
+        <span class="brand-name">RS ITS</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="shift-label"><span class="status-dot"></span> Shift pagi</span>
+        <span class="user-avatar" aria-hidden="true">DR</span>
+        <button class="text-button" type="button" data-logout>Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="page-heading">
+      <div>
+        <p class="breadcrumb"><span>IGD</span><span aria-hidden="true">/</span> Morning Report</p>
+        <h1>Morning Report IGD</h1>
+        <p class="page-subtitle">Pantau kondisi pasien dan alur pelayanan dalam satu shift.</p>
+      </div>
+      <button class="button button-primary" type="button" data-open-triage><span aria-hidden="true">＋</span> Triase</button>
+    </div>
+
+    <nav class="section-nav" aria-label="Navigasi IGD">
+      <a href="#ruangan"><span aria-hidden="true">✚</span> Ruangan IGD</a>
+      <a href="#ambulans"><span aria-hidden="true">▰</span> Ambulans</a>
+      <a href="#transaksi"><span aria-hidden="true">▤</span> Histori Transaksi</a>
+      <a href="#antrian"><span aria-hidden="true">•••</span> Antrian</a>
+      <a href="#statistik"><span aria-hidden="true">▥</span> Laporan &amp; Statistik</a>
+      <a class="active" href="index.html" aria-current="page"><span aria-hidden="true">▤</span> Morning Report</a>
+    </nav>
+
+    <section class="filter-bar" aria-label="Filter dan tindakan laporan">
+      <label class="search-field">
+        <span class="sr-only">Cari nama atau nomor rekam medis</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Cari nama / No. RM" autocomplete="off">
+      </label>
+      <label class="select-field">
+        <span class="sr-only">Filter triase</span>
+        <select id="triage-filter">
+          <option value="all">Semua Triase (P0-P3)</option>
+          <option value="P0">P0 · Resusitasi</option>
+          <option value="P1">P1 · Merah</option>
+          <option value="P2">P2 · Kuning</option>
+          <option value="P3">P3 · Hijau</option>
+        </select>
+      </label>
+      <label class="select-field">
+        <span class="sr-only">Filter alur atau disposisi</span>
+        <select id="flow-filter">
+          <option value="all">Semua Alur / Disposisi</option>
+          <option value="transit">Ruang Transit</option>
+          <option value="observasi">Ruang Observasi</option>
+          <option value="rawat">Rawat Inap</option>
+          <option value="pulang">Pulang</option>
+        </select>
+      </label>
+      <label class="select-field select-small">
+        <span class="sr-only">Filter dokter penanggung jawab</span>
+        <select id="doctor-filter">
+          <option value="all">Semua DPJP</option>
+          <option value="dr. anton">dr. Anton</option>
+          <option value="dr. andi">dr. Andi</option>
+          <option value="dr. cynthia">dr. Cynthia</option>
+          <option value="dr. dian">dr. Dian</option>
+        </select>
+      </label>
+      <div class="date-range"><span>Rentang waktu</span><strong>24/11/2026 – 25/11/2026</strong></div>
+      <button class="button button-export" type="button" id="download-button"><span aria-hidden="true">⇩</span> Unduh CSV</button>
+      <button class="button button-outline" type="button" id="presentation-button" aria-pressed="false"><span aria-hidden="true">⛶</span> Presentasi</button>
+    </section>
+
+    <section class="summary-grid" aria-label="Ringkasan shift">
+      <article class="summary-card summary-total">
+        <div class="summary-label"><span class="summary-icon" aria-hidden="true">↗</span> Total kunjungan shift</div>
+        <div class="summary-value" id="total-count">45 <span>pasien</span></div>
+        <div class="summary-foot">24 Nov 2026 <span>·</span> Shift pagi</div>
+      </article>
+      <article class="summary-card summary-triage">
+        <div class="summary-label">Sebaran triase</div>
+        <div class="triage-stat-list">
+          <span><i class="triage-dot p0"></i>P0 <b>2</b></span>
+          <span><i class="triage-dot p1"></i>P1 <b>5</b></span>
+          <span><i class="triage-dot p2"></i>P2 <b>22</b></span>
+          <span><i class="triage-dot p3"></i>P3 <b>16</b></span>
+        </div>
+        <div class="summary-foot">Pasien berdasarkan prioritas</div>
+      </article>
+      <article class="summary-card summary-flow">
+        <div class="summary-label">Rekap alur / disposisi</div>
+        <div class="flow-stats"><span><b>18</b> MRS</span><span><b>4</b> Transit</span><span><b>5</b> Observasi</span><span><b>10</b> Pulang</span><span><b>3</b> Dirujuk</span></div>
+        <div class="summary-foot">5 pasien dalam proses</div>
+      </article>
+      <article class="summary-card summary-alert">
+        <div class="summary-label">Overstay transit &amp; observasi <span class="alert-mark" aria-label="Perlu perhatian">!</span></div>
+        <div class="summary-value">4 <span>pasien</span></div>
+        <div class="summary-foot">Melebihi batas waktu 6 jam</div>
+      </article>
+    </section>
+
+    <section class="report-panel" aria-labelledby="report-title">
+      <div class="report-heading">
+        <div><h2 id="report-title">Daftar pasien</h2><p id="visible-count">Menampilkan data shift saat ini</p></div>
+        <span class="data-badge"><span class="status-dot"></span> Data diperbarui 07.00</span>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="Tabel pasien, geser untuk melihat seluruh kolom">
+        <table class="patient-table">
+          <thead><tr>
+            <th scope="col">#</th><th scope="col">Pasien</th><th scope="col">Triase</th><th scope="col">DPJP utama &amp; konsul</th><th scope="col">Waktu masuk / keluar</th><th scope="col">LOS</th><th scope="col">Diagnosis utama</th><th scope="col">Alur / disposisi akhir</th><th scope="col">Kendala</th><th scope="col">Aksi</th>
+          </tr></thead>
+          <tbody id="patient-rows"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state" hidden>Tidak ada pasien yang sesuai dengan filter.</div>
+      </div>
+      <div class="table-footer"><span>Contoh data untuk prototipe</span><span>Geser tabel untuk melihat kolom lainnya <span aria-hidden="true">→</span></span></div>
+    </section>
+    <p class="privacy-note">Data pada halaman ini merupakan data contoh. Hindari memasukkan informasi pasien nyata ke prototipe.</p>
+  </main>
+
+  <dialog class="app-dialog" id="triage-dialog" aria-labelledby="dialog-title">
+    <form id="triage-form" method="dialog" class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow eyebrow-green">PASIEN BARU</p><h2 id="dialog-title">Tambah triase</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Tutup">×</button></div>
+      <label>Nama pasien<input name="name" required placeholder="Nama pasien"></label>
+      <div class="form-row"><label>Nomor RM<input name="mrn" required placeholder="Contoh: 01-26-01"></label><label>Usia<input name="age" required placeholder="Contoh: 45 th"></label></div>
+      <div class="form-row"><label>Prioritas triase<select name="triage"><option value="P0">P0 · Resusitasi</option><option value="P1">P1 · Merah</option><option value="P2" selected>P2 · Kuning</option><option value="P3">P3 · Hijau</option></select></label><label>DPJP<input name="doctor" required placeholder="dr. Nama"></label></div>
+      <label>Diagnosis utama<input name="diagnosis" required placeholder="Diagnosis"></label>
+      <div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog>Batal</button><button class="button button-primary" type="submit">Simpan pasien</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
