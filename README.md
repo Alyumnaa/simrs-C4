@@ -17,7 +17,7 @@ LaporanStatistik/
 │   ├── bootstrap/app.php
 │   ├── database/migrations/2026_12_03_000000_create_tb_kunjungan_igd_table.php
 │   └── routes/api.php
-└── frontend/
+├── frontend/
     ├── index.html
     ├── package-lock.json
     ├── package.json
@@ -31,6 +31,9 @@ LaporanStatistik/
         ├── components/TrendChart.jsx
         ├── index.css
         └── main.jsx
+└── supabase/
+    └── schema.sql
+```
 ```
 
 ## Menjalankan backend
@@ -67,6 +70,19 @@ npm run dev
 Vite meneruskan request `/api` ke `http://127.0.0.1:8000`. Jalankan backend di alamat tersebut atau ubah target proxy di `frontend/vite.config.js`.
 
 Ekspor Excel menghasilkan workbook dengan satu sheet per dataset. Ekspor PDF menghasilkan tabel ringkasan keenam dataset.
+
+## Supabase
+
+Belum ada koneksi Supabase pada versi awal. File SQL pembuat tabel tersedia di [`supabase/schema.sql`](./supabase/schema.sql). Untuk menggunakannya:
+
+1. Buat proyek baru di Supabase.
+2. Buka **SQL Editor**, jalankan `supabase/schema.sql`.
+3. Buka **Table Editor → tb_kunjungan_igd → Import data from CSV**.
+4. Unggah [`frontend/public/data-dummy-kunjungan-igd.csv`](./frontend/public/data-dummy-kunjungan-igd.csv).
+5. Salin **Project URL** dan **anon/publishable key** ke `frontend/.env.local` berdasarkan `frontend/.env.example`.
+6. Jalankan ulang `npm run dev`.
+
+File CSV dummy dapat dipakai, atau diganti dengan data CSV/Excel hasil tab operasional lain. Kolom wajib adalah `no_rm`, `waktu_masuk`, `status_pasien`, `ruangan_triase`, dan `jenis_asuransi`. Jangan mengunggah `service_role` key ke frontend. Kebijakan RLS SQL saat ini mengizinkan siapa pun membaca data, sedangkan perubahan data memerlukan pengguna authenticated.
 
 ## Menguji dashboard dengan file impor
 
@@ -425,22 +441,21 @@ class IgdLaporanStatistikController extends Controller
     "preview": "vite preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
     "apexcharts": "^4.7.0",
-    "exceljs": "^4.4.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.2",
     "react": "^19.1.0",
     "react-apexcharts": "^1.7.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "read-excel-file": "^9.3.28",
+    "write-excel-file": "^4.1.17"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.8",
     "@vitejs/plugin-react": "^4.5.0",
     "tailwindcss": "^4.1.8",
     "vite": "^6.3.5"
-  },
-  "overrides": {
-    "uuid": "^11.1.1"
   }
 }
 ```
@@ -769,32 +784,21 @@ function App() {
 
   const exportExcel = async () => {
     try {
-      const { default: ExcelJS } = await import('exceljs');
-      const workbook = new ExcelJS.Workbook();
+      const { default: writeXlsxFile } = await import('write-excel-file/browser');
+      const sheets = [];
       Object.entries(datasetLabels).forEach(([key, title]) => {
         const rows = exportRows(key);
-        const worksheet = workbook.addWorksheet(title.slice(0, 31));
-        worksheet.columns = Object.keys(rows[0]).map((header) => ({ header, key: header, width: 22 }));
-        worksheet.addRows(rows);
-        worksheet.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
-        worksheet.getRow(1).fill = {
-          type: 'pattern',
-          pattern: 'solid',
-          fgColor: { argb: 'FF2563EB' },
-        };
+        const headers = Object.keys(rows[0]);
+        const data = [
+          headers.map((header) => ({ value: header, fontWeight: 'bold', backgroundColor: '#2563EB', fontColor: '#FFFFFF' })),
+          ...rows.map((row) => headers.map((header) => ({
+            value: row[header] ?? '',
+          }))),
+        ];
+        sheets.push({ sheet: title.slice(0, 31), data });
       });
 
-      const buffer = await workbook.xlsx.writeBuffer();
-      const blob = new Blob([buffer], {
-        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'laporan-statistik-igd.xlsx';
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
+      await writeXlsxFile(sheets).toFile('laporan-statistik-igd.xlsx');
     } catch (exportError) {
       setError(`Gagal mengekspor Excel: ${exportError.message}`);
     }
@@ -1152,3 +1156,63 @@ select {
   }
 }
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
