@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createClient } from '@supabase/supabase-js';
 import Chart from 'react-apexcharts';
 import TrendChart from './components/TrendChart.jsx';
 
@@ -20,6 +21,11 @@ const datasetLabels = {
 };
 
 const emptyData = Object.fromEntries(Object.keys(datasetLabels).map((key) => [key, []]));
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+const supabase = supabaseUrl && supabaseKey
+  ? createClient(supabaseUrl, supabaseKey)
+  : null;
 const triageRooms = [
   'P1',
   'P2',
@@ -315,19 +321,14 @@ async function readImportFile(file) {
   if (extension === 'csv') {
     records = parseCsv(await file.text());
   } else if (extension === 'xlsx') {
-    const { default: ExcelJS } = await import('exceljs');
-    const workbook = new ExcelJS.Workbook();
-    await workbook.xlsx.load(await file.arrayBuffer());
-    const worksheet = workbook.worksheets[0];
-    if (!worksheet) throw new Error('Workbook tidak memiliki sheet.');
-    const headers = worksheet.getRow(1).values.slice(1).map(normalizeHeader);
-    records = [];
-    worksheet.eachRow((row, rowNumber) => {
-      if (rowNumber === 1) return;
-      records.push(Object.fromEntries(
-        headers.map((header, index) => [header, row.getCell(index + 1).value ?? '']),
-      ));
-    });
+    const { readSheet } = await import('read-excel-file/browser');
+    const sheets = await readSheet(file);
+    const table = sheets[0]?.data ?? [];
+    if (table.length < 2) throw new Error('Workbook tidak berisi baris data.');
+    const headers = table[0].map(normalizeHeader);
+    records = table.slice(1).map((values) => Object.fromEntries(
+      headers.map((header, index) => [header, values[index] ?? '']),
+    ));
   } else {
     throw new Error('Format file belum didukung. Pilih file .csv atau .xlsx.');
   }
@@ -403,6 +404,52 @@ function App() {
       } finally {
         setLoading(false);
       }
+      return undefined;
+    }
+
+    if (supabase) {
+      const loadSupabase = async () => {
+        setLoading(true);
+        setError('');
+        try {
+          const range = getDateRange(period, startDate, endDate);
+          if (!range) {
+            setLoading(false);
+            return;
+          }
+
+          let query = supabase
+            .from('tb_kunjungan_igd')
+            .select('*')
+            .gte('waktu_masuk', `${range.start}T00:00:00`)
+            .lte('waktu_masuk', `${range.end}T23:59:59`)
+            .order('waktu_masuk', { ascending: true });
+
+          const pageSize = 1000;
+          let from = 0;
+          let records = [];
+          while (true) {
+            const { data: rows, error: queryError } = await query.range(from, from + pageSize - 1);
+            if (queryError) throw queryError;
+            records = records.concat(rows ?? []);
+            if (!rows || rows.length < pageSize) break;
+            from += pageSize;
+          }
+
+          const visits = normalizeVisitRows(records);
+          const result = aggregateVisits(visits, period, startDate, endDate);
+          setSourceName('Supabase: tb_kunjungan_igd');
+          setData(result.data);
+          setFilters(result.filters);
+        } catch (supabaseError) {
+          setData(emptyData);
+          setError(supabaseError.message || 'Gagal membaca data dari Supabase.');
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      loadSupabase();
       return undefined;
     }
 
@@ -549,26 +596,21 @@ function App() {
 
   const exportExcel = async () => {
     try {
-      const { default: ExcelJS } = await import('exceljs');
-      const workbook = new ExcelJS.Workbook();
+      const { default: writeXlsxFile } = await import('write-excel-file/browser');
+      const sheets = [];
       Object.entries(datasetLabels).forEach(([key, title]) => {
         const rows = exportRows(key);
-        const worksheet = workbook.addWorksheet(title.slice(0, 31));
-        worksheet.columns = Object.keys(rows[0]).map((header) => ({ header, key: header, width: 22 }));
-        worksheet.addRows(rows);
-        worksheet.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
-        worksheet.getRow(1).fill = {
-          type: 'pattern',
-          pattern: 'solid',
-          fgColor: { argb: 'FF2563EB' },
-        };
+        const headers = Object.keys(rows[0]);
+        const data = [
+          headers.map((header) => ({ value: header, fontWeight: 'bold', backgroundColor: '#2563EB', fontColor: '#FFFFFF' })),
+          ...rows.map((row) => headers.map((header) => ({
+            value: row[header] ?? '',
+          }))),
+        ];
+        sheets.push({ sheet: title.slice(0, 31), data });
       });
 
-      const buffer = await workbook.xlsx.writeBuffer();
-      const blob = new Blob([buffer], {
-        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      });
-      downloadBlob(blob, 'laporan-statistik-igd.xlsx');
+      await writeXlsxFile(sheets).toFile('laporan-statistik-igd.xlsx');
     } catch (exportError) {
       setError(`Gagal mengekspor Excel: ${exportError.message}`);
     }
@@ -716,7 +758,9 @@ function App() {
           <p className="mt-3 text-xs text-slate-500" aria-live="polite">
             {importedRows
               ? `Sumber: ${sourceName} · ${importedRows.length} baris berhasil dibaca. Filter periode tetap dapat digunakan.`
-              : 'Kolom wajib: no_rm, waktu_masuk, status_pasien, ruangan_triase, jenis_asuransi. Status keluar bersifat opsional.'}
+              : supabase
+                ? `Sumber: Supabase tb_kunjungan_igd · Mengambil data berdasarkan periode yang dipilih.`
+                : 'Kolom wajib: no_rm, waktu_masuk, status_pasien, ruangan_triase, jenis_asuransi. Status keluar bersifat opsional.'}
           </p>
         </section>
 
