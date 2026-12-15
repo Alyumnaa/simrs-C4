@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMRS IGD - Modul Antrian &amp; Triase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              50: '#F6F9F7',
+              100: '#EBF1EC',
+              200: '#D4E2D7',
+              400: '#8FA893',
+              500: '#6B8E73',
+              600: '#55745C',
+              700: '#425B47'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-sage-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-sage-200 sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sage-500 text-white flex items-center justify-center font-bold">
+          IGD
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-sage-600 font-semibold">SIMRS • Modul IGD</p>
+          <h1 class="text-lg font-bold text-slate-800">Modul Antrian IGD, Registrasi &amp; Triase</h1>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 text-sm">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-sage-100 text-sage-700 hover:bg-sage-200 transition">1. Pemeriksaan Awal</a>
+        <a href="antrian-igd.html" class="px-3 py-1.5 rounded-lg bg-sage-500 text-white font-medium">2. Modul Antrian</a>
+        <a href="nomor-antrian.html" class="px-3 py-1.5 rounded-lg bg-sage-100 text-sage-700 hover:bg-sage-200 transition">3. Layar Antrian</a>
+        <a href="panggilan-serah-terima.html" class="px-3 py-1.5 rounded-lg bg-sage-100 text-sage-700 hover:bg-sage-200 transition">4. Panggilan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+    <form id="antrianForm" class="space-y-6">
+      <!-- Bagian A: Input Identitas & Status Terdaftar -->
+      <div class="bg-white rounded-2xl border border-sage-200 shadow-sm p-6">
+        <h2 class="text-lg font-bold text-slate-800 mb-1">A. Input Identitas Pasien &amp; Status Terdaftar</h2>
+        <p class="text-sm text-slate-600 mb-4">Cek apakah pasien sudah terdaftar di SIMRS (Ya: Ambil Data Pasien | Tidak: Registrasi Pasien Baru &amp; Simpan Data).</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">No. Rekam Medis / NIK</label>
+            <div class="flex gap-2">
+              <input type="text" id="nikOrRm" required placeholder="Contoh: RM-00102"
+                class="w-full rounded-xl border border-sage-200 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-400" />
+              <button type="button" id="btnCekTerdaftar"
+                class="px-3.5 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 font-semibold text-sm whitespace-nowrap cursor-pointer">
+                Cek Data
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Status Terdaftar</label>
+            <select id="statusTerdaftar" class="w-full rounded-xl border border-sage-200 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-400 bg-white">
+              <option value="ya">Ya — Pasien Sudah Terdaftar (Ambil Data Pasien)</option>
+              <option value="tidak">Tidak — Registrasi Pasien Baru &amp; Simpan Data</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap Pasien</label>
+            <input type="text" id="namaPasien" required placeholder="Nama lengkap pasien"
+              class="w-full rounded-xl border border-sage-200 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-400" />
+          </div>
+        </div>
+
+        <div id="infoStatusPasien" class="text-xs px-3.5 py-2.5 rounded-xl bg-sage-50 border border-sage-200 text-sage-700">
+          Alur aktif: <strong>Ambil Data Pasien</strong> (jika sudah terdaftar) atau <strong>Registrasi Pasien Baru → Simpan Data Pasien</strong> (jika belum terdaftar).
+        </div>
+      </div>
+
+      <!-- Bagian B: Data Kunjungan, Keluhan Utama & Hasil Triase -->
+      <div class="bg-white rounded-2xl border border-sage-200 shadow-sm p-6">
+        <h2 class="text-lg font-bold text-slate-800 mb-1">B. Data Kunjungan, Keluhan Utama &amp; Kategori Triase</h2>
+        <p class="text-sm text-slate-600 mb-4">Catat keluhan utama, hasil triase, dan pilih kategori triase untuk masuk antrean sesuai prioritas.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Input Data Kunjungan &amp; Keluhan Utama</label>
+            <textarea id="keluhanUtama" rows="3" required placeholder="Contoh: Nyeri dada kiri menjalar sejak 2 jam lalu, mual..."
+              class="w-full rounded-xl border border-sage-200 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Petugas Melakukan / Mencatat Hasil Triase</label>
+            <textarea id="hasilTriase" rows="3" required placeholder="Contoh: GCS 15, SpO2 97%, nyeri skala 6/10, butuh evaluasi dokter IGD segera..."
+              class="w-full rounded-xl border border-sage-200 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-2">Kategori Triase (Tujuan Antrean)</label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <label class="cursor-pointer border-2 border-sage-200 hover:border-sage-500 rounded-xl p-4 bg-white transition">
+              <div class="flex items-center gap-2 font-bold text-slate-800">
+                <input type="radio" name="kategoriTriase" value="Prioritas Tinggi" class="accent-sage-600" required />
+                <span>Prioritas Tinggi</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Masuk Antrean Prioritas Tinggi (Kode: <strong>A</strong>)</p>
+            </label>
+
+            <label class="cursor-pointer border-2 border-sage-200 hover:border-sage-500 rounded-xl p-4 bg-white transition">
+              <div class="flex items-center gap-2 font-bold text-slate-800">
+                <input type="radio" name="kategoriTriase" value="Prioritas Sedang" class="accent-sage-600" checked required />
+                <span>Prioritas Sedang</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Masuk Antrean Prioritas Sedang (Kode: <strong>B</strong>)</p>
+            </label>
+
+            <label class="cursor-pointer border-2 border-sage-200 hover:border-sage-500 rounded-xl p-4 bg-white transition">
+              <div class="flex items-center gap-2 font-bold text-slate-800">
+                <input type="radio" name="kategoriTriase" value="Prioritas Rendah" class="accent-sage-600" required />
+                <span>Prioritas Rendah</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Masuk Antrean Prioritas Rendah (Kode: <strong>C</strong>)</p>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-6">
+          <a href="index.html" class="px-5 py-3 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 font-semibold transition">
+            Kembali
+          </a>
+          <button type="submit"
+            class="px-6 py-3 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-semibold shadow-sm transition cursor-pointer">
+            Simpan &amp; Hasilkan Nomor Antrian →
+          </button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const statusSelect = document.getElementById('statusTerdaftar');
+    const infoBox = document.getElementById('infoStatusPasien');
+
+    function updateStatusText() {
+      if (statusSelect.value === 'ya') {
+        infoBox.innerHTML = 'Pasien berstatus <strong>Sudah Terdaftar</strong> → Sistem melakukan <strong>Ambil Data Pasien</strong>.';
+      } else {
+        infoBox.innerHTML = 'Pasien berstatus <strong>Belum Terdaftar</strong> → Sistem melakukan <strong>Registrasi Pasien Baru &amp; Simpan Data Pasien</strong>.';
+      }
+    }
+
+    statusSelect.addEventListener('change', updateStatusText);
+
+    document.getElementById('btnCekTerdaftar').addEventListener('click', function () {
+      const val = document.getElementById('nikOrRm').value.trim();
+      if (!val) return alert('Masukkan No. RM atau NIK terlebih dahulu.');
+      statusSelect.value = 'ya';
+      if (!document.getElementById('namaPasien').value) {
+        document.getElementById('namaPasien').value = 'Budi Santoso';
+      }
+      updateStatusText();
+      alert('Data pasien ditemukan (Ambil Data Pasien).');
+    });
+
+    document.getElementById('antrianForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const kategori = document.querySelector('input[name="kategoriTriase"]:checked').value;
+      const prefixMap = {
+        'Prioritas Tinggi': 'A',
+        'Prioritas Sedang': 'B',
+        'Prioritas Rendah': 'C'
+      };
+
+      const daftarAntrian = JSON.parse(localStorage.getItem('simrs_igd_antrian') || '[]');
+      const prefix = prefixMap[kategori];
+      const countSame = daftarAntrian.filter(item => item.prefix === prefix).length + 1;
+      const nomorAntrian = `${prefix}-${String(countSame).padStart(2, '0')}`;
+
+      const record = {
+        id: Date.now(),
+        nomorAntrian,
+        prefix,
+        nikOrRm: document.getElementById('nikOrRm').value.trim(),
+        statusTerdaftar: statusSelect.value === 'ya' ? 'Sudah Terdaftar (Data Diambil)' : 'Pasien Baru (Data Disimpan)',
+        namaPasien: document.getElementById('namaPasien').value.trim(),
+        keluhanUtama: document.getElementById('keluhanUtama').value.trim(),
+        hasilTriase: document.getElementById('hasilTriase').value.trim(),
+        kategoriTriase: kategori,
+        statusAntrian: 'Menunggu Panggilan'
+      };
+
+      daftarAntrian.push(record);
+      localStorage.setItem('simrs_igd_antrian', JSON.stringify(daftarAntrian));
+      localStorage.setItem('simrs_igd_aktif', JSON.stringify(record));
+
+      window.location.href = 'nomor-antrian.html';
+    });
+  </script>
+</body>
+</html>
