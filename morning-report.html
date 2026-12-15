@@ -8,18 +8,24 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body class="dashboard-page">
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html" aria-label="Morning Report IGD beranda">
-        <span class="brand-mark" aria-hidden="true">IGD</span>
-        <span class="brand-name">RS ITS</span>
+  <header class="morning-report-header">
+    <div class="morning-report-top">
+      <h1>RS ITS · IGD / Morning Report</h1>
+      <a class="btn primary" href="pemeriksaan-awal.html">
+        <span aria-hidden="true">＋</span> Registrasi Pasien
       </a>
-      <div class="topbar-actions">
-        <span class="shift-label"><span class="status-dot"></span> Shift pagi</span>
-        <span class="user-avatar" aria-hidden="true">DR</span>
-        <button class="text-button" type="button" data-logout>Keluar</button>
-      </div>
     </div>
+
+    <nav class="global-nav morning-report-nav" aria-label="Navigasi utama IGD">
+      <a href="coba%20baru%20lagi.html">Ruangan IGD</a>
+      <a href="pemeriksaan-awal.html">Pemeriksaan Awal</a>
+      <a href="antrian-igd.html">Antrian</a>
+      <a href="nomor-antrian.html">Layar Antrian</a>
+      <a href="panggilan-serah-terima.html">Panggilan</a>
+      <a href="frontend/index.html">Laporan &amp; Statistik</a>
+      <a class="active" href="morning-report.html" aria-current="page">Morning Report</a>
+      <button class="header-logout" type="button" data-logout>Keluar</button>
+    </nav>
   </header>
 
   <main class="dashboard-shell">
@@ -31,15 +37,6 @@
       </div>
       <button class="button button-primary" type="button" data-open-triage><span aria-hidden="true">＋</span> Triase</button>
     </div>
-
-    <nav class="section-nav" aria-label="Navigasi IGD">
-      <a href="#ruangan"><span aria-hidden="true">✚</span> Ruangan IGD</a>
-      <a href="#ambulans"><span aria-hidden="true">▰</span> Ambulans</a>
-      <a href="#transaksi"><span aria-hidden="true">▤</span> Histori Transaksi</a>
-      <a href="#antrian"><span aria-hidden="true">•••</span> Antrian</a>
-      <a href="#statistik"><span aria-hidden="true">▥</span> Laporan &amp; Statistik</a>
-      <a class="active" href="index.html" aria-current="page"><span aria-hidden="true">▤</span> Morning Report</a>
-    </nav>
 
     <section class="filter-bar" aria-label="Filter dan tindakan laporan">
       <label class="search-field">
@@ -140,6 +137,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/js/app.js" defer></script>
+  <script type="module">import './assets/js/app.js';</script>
 </body>
 </html>

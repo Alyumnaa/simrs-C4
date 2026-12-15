@@ -5,32 +5,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Manajemen IGD</title>
+<link rel="stylesheet" href="assets/css/styles.css">
 
 <style>
 :root {
-  --sage:#829985;
-  --dark:#526b59;
-  --light:#edf3ec;
-  --bg:#f4f6f3;
-  --text:#344239;
-  --line:#e1e8e0;
-  --red:#d94d4d;
-  --yellow:#d6a12f;
-  --green:#57966a;
-  --black:#34383a;
+  --sage:#5A8F76;
+  --dark:#203B37;
+  --light:#E8F1EC;
+  --bg:#F5F7F5;
+  --text:#1D2B28;
+  --line:#E2E9E5;
+  --red:#C54B4B;
+  --yellow:#C08B25;
+  --green:#5A8F76;
+  --black:#152B28;
 }
 * {box-sizing:border-box}
 body {
   margin:0;
-  font-family:Arial,sans-serif;
+  font-family:'DM Sans','Segoe UI',sans-serif;
   background:var(--bg);
   color:var(--text);
 }
 button,input,select,textarea {font:inherit}
 header {
   background:white;
-  padding:20px 5% 0;
+  padding:18px max(4%, calc((100% - 1450px) / 2)) 0;
   border-bottom:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(32,59,55,.04);
 }
 .header-top {
   display:flex;
@@ -41,6 +43,30 @@ header {
 }
 h1 {color:var(--dark);font-size:25px}
 nav {display:flex;gap:22px;overflow-x:auto}
+.global-nav {
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  padding:12px 0 8px;
+  border-bottom:1px solid var(--line);
+}
+.global-nav a {
+  flex:0 0 auto;
+  padding:9px 12px;
+  border-radius:6px;
+  color:#65726C;
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+}
+.global-nav a:hover,
+.global-nav a.active {
+  color:white;
+  background:var(--dark);
+}
+.module-nav {
+  padding-top:3px;
+}
 nav button {
   border:none;
   background:none;
@@ -59,11 +85,11 @@ button {cursor:pointer}
 .btn {
   border:none;
   padding:11px 15px;
-  border-radius:6px;
+  border-radius:8px;
   font-weight:bold;
 }
 .primary {background:var(--dark);color:white}
-.primary:hover {background:#3c5142}
+.primary:hover {background:var(--sage)}
 .secondary {background:var(--light);color:var(--dark)}
 .outline {
   background:white;
@@ -81,12 +107,12 @@ button {cursor:pointer}
   min-width:220px;
   padding:13px;
   border:1px solid var(--line);
-  border-radius:7px;
+  border-radius:8px;
 }
 .toolbar select {
   padding:12px;
   border:1px solid var(--line);
-  border-radius:7px;
+  border-radius:8px;
   background:white;
   color:var(--text);
 }
@@ -100,7 +126,8 @@ button {cursor:pointer}
   background:white;
   border:1px solid var(--line);
   padding:15px;
-  border-radius:8px;
+  border-radius:10px;
+  box-shadow:0 3px 12px rgba(32,59,55,.045);
 }
 .stat small {color:#78847b}
 .stat h2 {margin:10px 0 0;font-size:26px}
@@ -112,7 +139,7 @@ button {cursor:pointer}
 }
 .triage-box {
   padding:14px;
-  border-radius:8px;
+  border-radius:10px;
   color:white;
   display:flex;
   justify-content:space-between;
@@ -126,14 +153,14 @@ button {cursor:pointer}
   background:var(--dark);
   color:white;
   padding:18px;
-  border-radius:8px 8px 0 0;
+  border-radius:10px 10px 0 0;
 }
 .room-header h2 {margin:0 0 6px}
 .panel {
   background:white;
   padding:20px;
   border:1px solid var(--line);
-  border-radius:0 0 8px 8px;
+  border-radius:0 0 10px 10px;
   margin-bottom:20px;
 }
 .panel-head {
@@ -152,7 +179,7 @@ button {cursor:pointer}
 .bed {
   padding:14px;
   border:1px solid #dce5dc;
-  border-radius:8px;
+  border-radius:10px;
   background:#f8faf7;
   min-height:130px;
 }
@@ -208,7 +235,7 @@ button {cursor:pointer}
   border:1px solid var(--line);
   border-left:5px solid var(--sage);
   padding:16px;
-  border-radius:8px;
+  border-radius:10px;
 }
 .patient-card[data-triage="P1"] {border-left-color:var(--red)}
 .patient-card[data-triage="P2"] {border-left-color:var(--yellow)}
@@ -271,7 +298,7 @@ button {cursor:pointer}
   max-width:100%;
   max-height:90vh;
   overflow-y:auto;
-  border-radius:12px;
+  border-radius:16px;
   padding:23px;
 }
 .modal h2 {color:var(--dark);margin-top:0}
@@ -291,7 +318,7 @@ button {cursor:pointer}
   width:100%;
   padding:11px;
   border:1px solid var(--line);
-  border-radius:6px;
+  border-radius:8px;
 }
 .field textarea {min-height:85px}
 .full {grid-column:1/-1}
@@ -336,19 +363,26 @@ button {cursor:pointer}
 
 <header>
   <div class="header-top">
-    <h1>IGD / Ruangan</h1>
+    <h1>RS ITS · IGD / Ruangan</h1>
     <button class="btn primary" onclick="openPatient()">
       + Registrasi Pasien
     </button>
   </div>
 
-  <nav>
+  <nav class="global-nav" aria-label="Navigasi utama IGD">
+    <a class="active" href="coba%20baru%20lagi.html">Ruangan IGD</a>
+    <a href="pemeriksaan-awal.html">Pemeriksaan Awal</a>
+    <a href="antrian-igd.html">Antrian</a>
+    <a href="nomor-antrian.html">Layar Antrian</a>
+    <a href="panggilan-serah-terima.html">Panggilan</a>
+    <a href="frontend/index.html">Laporan &amp; Statistik</a>
+    <a href="morning-report.html">Morning Report</a>
+  </nav>
+
+  <nav class="module-nav" aria-label="Modul Ruangan IGD">
     <button class="active" onclick="showTab('ruangan',this)">✚ Ruangan IGD</button>
     <button onclick="showTab('ambulans',this)">🚑 Ambulans</button>
     <button onclick="showTab('histori',this)">Histori Transaksi</button>
-    <button onclick="showTab('antrian',this)">Antrian</button>
-    <button onclick="showTab('laporan',this)">Laporan & Statistik</button>
-    <button onclick="showTab('morning',this)">Morning Report</button>
   </nav>
 </header>
 
@@ -438,6 +472,7 @@ button {cursor:pointer}
   </div>
 </div>
 
+<script type="module">import './assets/js/app.js';</script>
 <script>
 
 // =================================

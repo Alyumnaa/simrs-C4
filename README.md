@@ -1,14 +1,26 @@
 # SIMRS C4
 
-## Laporan & Statistik IGD
+## SIMRS IGD
 
-Implementasi dashboard analitik SIMRS dengan Laravel 11, MySQL, React, Tailwind CSS, dan ApexCharts.
+Aplikasi web IGD terintegrasi dengan alur pemeriksaan awal, antrian, panggilan, ruangan, Morning Report, dan dashboard laporan statistik. Tampilan halaman statis memakai desain bersama dari `assets/css/styles.css`; dashboard statistik dijalankan oleh React dan Vite.
 
 ## Struktur direktori
 
 ```text
-LaporanStatistik/
+Morning_Report/
 ├── README.md
+├── index.html
+├── login.html
+├── morning-report.html
+├── pemeriksaan-awal.html
+├── antrian-igd.html
+├── nomor-antrian.html
+├── panggilan-serah-terima.html
+├── resusitasi.html
+├── coba baru lagi.html
+├── assets/
+│   ├── css/styles.css
+│   └── js/app.js
 ├── backend/
 │   ├── .env.example
 │   ├── app/
@@ -54,9 +66,9 @@ Pastikan MySQL aktif dan database yang disebutkan pada `.env` sudah dibuat. Endp
 
 Parameter `periode` mendukung `1_bulan`, `3_bulan`, `6_bulan` (default), dan `1_tahun`. Rentang khusus menggunakan `start_date` dan `end_date` dalam format `YYYY-MM-DD`; keduanya wajib diisi bersama.
 
-## Menjalankan frontend
+## Menjalankan aplikasi
 
-Di terminal lain:
+Buka `index.html` melalui server statis untuk alur login dan modul IGD. Untuk dashboard laporan statistik, jalankan Vite dari folder `frontend`:
 
 ```bash
 cd frontend
@@ -64,7 +76,19 @@ npm install
 npm run dev
 ```
 
-Vite meneruskan request `/api` ke `http://127.0.0.1:8000`. Jalankan backend di alamat tersebut atau ubah target proxy di `frontend/vite.config.js`.
+Konfigurasi workspace telah menambahkan `C:\Program Files\nodejs` ke `PATH` terminal VS Code. Jika terminal lama masih tidak mengenali `npm`, buat terminal baru melalui **Terminal > New Terminal** atau muat ulang jendela VS Code dengan **Developer: Reload Window**.
+
+Vite memakai akar repositori sebagai root sehingga halaman statis dan dashboard dapat saling membuka. Buka URL yang ditampilkan Vite, lalu akses `/login.html`. Vite meneruskan request `/api` ke `http://127.0.0.1:8000`. Jalankan backend di alamat tersebut atau ubah target proxy di `frontend/vite.config.js`.
+
+Untuk membuat build produksi seluruh aplikasi (bukan hanya dashboard), jalankan:
+
+```bash
+cd frontend
+npm run build
+npm run preview
+```
+
+Hasil build tersedia di `frontend/dist/` dan mencakup halaman login, ruangan IGD, pemeriksaan awal, antrian, layar antrian, panggilan, Morning Report, serta laporan statistik.
 
 Ekspor Excel menghasilkan workbook dengan satu sheet per dataset. Ekspor PDF menghasilkan tabel ringkasan keenam dataset.
 
@@ -453,12 +477,12 @@ class IgdLaporanStatistikController extends Controller
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f7fb" />
+    <meta name="theme-color" content="#203B37" />
     <title>Laporan &amp; Statistik IGD | SIMRS</title>
   </head>
-  <body>
+  <body class="dashboard-page">
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/frontend/src/main.jsx"></script>
   </body>
 </html>
 ```
@@ -470,7 +494,16 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  root: '..',
+  publicDir: 'frontend/public',
   plugins: [react()],
+  build: {
+    outDir: 'frontend/dist',
+    emptyOutDir: true,
+    rollupOptions: {
+      input: 'frontend/index.html',
+    },
+  },
   server: {
     proxy: {
       '/api': {

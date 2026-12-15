@@ -513,8 +513,8 @@ function App() {
   );
 
   const compareOptions = (categories) => ({
-    chart: { type: 'bar', height: 310, toolbar: { show: true }, fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif' },
-    colors: ['#2563eb', '#f5b82e'],
+    chart: { type: 'bar', height: 310, toolbar: { show: true }, fontFamily: "'DM Sans', 'Segoe UI', sans-serif" },
+    colors: ['#5A8F76', '#C08B25'],
     plotOptions: { bar: { horizontal: false, columnWidth: '46%', borderRadius: 4, dataLabels: { position: 'center' } } },
     dataLabels: {
       enabled: true,
@@ -623,39 +623,39 @@ function App() {
   const hasData = Object.values(data).some((rows) => rows.length > 0);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
-      <header className="topbar">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4">
-          <div className="flex items-center gap-3">
-            <div className="brand-mark">S</div>
-            <div>
-              <p className="text-sm font-bold tracking-wide text-slate-900">SIMRS</p>
-              <p className="text-xs text-slate-500">Instalasi Gawat Darurat</p>
-            </div>
+    <div className="report-page min-h-screen text-slate-800">
+      <header className="report-header">
+        <div className="report-header-top">
+          <h1>RS ITS · IGD / Laporan &amp; Statistik</h1>
+          <div className="report-header-actions">
+            <span className="report-user">{window.SIMRSIGD.getSession()?.username || 'Pengguna'}</span>
+            <a className="primary-button" href="../pemeriksaan-awal.html">+ Registrasi Pasien</a>
           </div>
-          <button className="primary-button" type="button">+ Triage</button>
         </div>
+
+        <nav className="report-nav" aria-label="Navigasi utama IGD">
+          <a className="nav-tab" href="../coba%20baru%20lagi.html">Ruangan IGD</a>
+          <a className="nav-tab" href="../pemeriksaan-awal.html">Pemeriksaan Awal</a>
+          <a className="nav-tab" href="../antrian-igd.html">Antrian</a>
+          <a className="nav-tab" href="../nomor-antrian.html">Layar Antrian</a>
+          <a className="nav-tab" href="../panggilan-serah-terima.html">Panggilan</a>
+          <a className="nav-tab nav-tab-active" href="/frontend/index.html" aria-current="page">Laporan &amp; Statistik</a>
+          <a className="nav-tab" href="../morning-report.html">Morning Report</a>
+          <button className="report-logout" type="button" onClick={() => window.SIMRSIGD.logout()}>
+            Keluar
+          </button>
+        </nav>
       </header>
 
-      <nav className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl gap-7 overflow-x-auto px-5">
-          {['Ruangan IGD', 'Ambulans', 'Histori Transaksi', 'Antrian', 'Laporan & Statistik', 'Morning Report'].map((tab) => (
-            <button className={`nav-tab ${tab === 'Laporan & Statistik' ? 'nav-tab-active' : ''}`} key={tab} type="button">
-              {tab}
-            </button>
-          ))}
-        </div>
-      </nav>
-
-      <main className="mx-auto max-w-7xl px-5 py-8">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
+      <main className="report-main">
+        <div className="report-page-heading">
           <div>
-            <p className="mb-1 text-sm font-medium text-blue-700">Analitik IGD</p>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-950">Laporan &amp; Statistik</h1>
-            <p className="mt-1 text-sm text-slate-500">Ringkasan kunjungan dan distribusi pasien IGD.</p>
+            <p className="report-eyebrow">Analitik IGD</p>
+            <h1>Laporan &amp; Statistik</h1>
+            <p>Ringkasan kunjungan dan distribusi pasien IGD.</p>
           </div>
 
-          <div className="flex flex-wrap items-end gap-3">
+          <div className="report-toolbar">
             <label className="field-label">
               Periode
               <select className="field-control" value={period} onChange={(event) => setPeriod(event.target.value)}>
@@ -671,15 +671,15 @@ function App() {
           </div>
         </div>
 
-        <section className="import-panel mb-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+        <section className="import-panel">
+          <div className="import-panel-top">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Uji dashboard dengan data tabel</h2>
-              <p className="mt-1 text-xs text-slate-500">
+              <h2>Uji dashboard dengan data tabel</h2>
+              <p>
                 Impor .xlsx atau .csv untuk membuat grafik langsung tanpa koneksi backend.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="import-actions">
               <input
                 ref={fileInputRef}
                 aria-label="Pilih file data kunjungan"
@@ -713,7 +713,7 @@ function App() {
               )}
             </div>
           </div>
-          <p className="mt-3 text-xs text-slate-500" aria-live="polite">
+          <p className="import-note" aria-live="polite">
             {importedRows
               ? `Sumber: ${sourceName} · ${importedRows.length} baris berhasil dibaca. Filter periode tetap dapat digunakan.`
               : 'Kolom wajib: no_rm, waktu_masuk, status_pasien, ruangan_triase, jenis_asuransi. Status keluar bersifat opsional.'}
@@ -721,7 +721,7 @@ function App() {
         </section>
 
         {period === 'custom' && (
-          <div className="mb-5 flex flex-wrap gap-3 rounded-xl border border-slate-200 bg-white p-4">
+          <div className="custom-date-panel">
             <label className="field-label">
               Dari tanggal
               <input className="field-control" type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} />
@@ -734,14 +734,14 @@ function App() {
         )}
 
         {filters && !loading && (
-          <p className="mb-4 text-xs text-slate-500">
+          <p className="report-period-note">
             Data {filters.start_date} – {filters.end_date}
           </p>
         )}
-        {loading && <div className="mb-4 rounded-lg bg-blue-50 px-4 py-3 text-sm text-blue-800">Memuat laporan...</div>}
-        {error && <div role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+        {loading && <div className="report-message report-message-loading">Memuat laporan...</div>}
+        {error && <div role="alert" className="report-message report-message-error">{error}</div>}
 
-        <div className="space-y-5">
+        <div className="report-grid">
           <ReportCard title="Transaksi Harian" description="Jumlah kunjungan IGD berdasarkan tanggal masuk.">
             {data.transaksi_harian.length
               ? <TrendChart rows={data.transaksi_harian} categoryKey="tanggal" valueKey="total" />
@@ -756,8 +756,8 @@ function App() {
                   height={350}
                   series={roomChart.series}
                   options={{
-                    chart: { type: 'bar', height: 350, toolbar: { show: true }, fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif' },
-                    colors: ['#2563eb', '#14b8a6', '#f59e0b', '#8b5cf6', '#ef4444', '#06b6d4', '#84cc16', '#f97316', '#6366f1', '#ec4899', '#0ea5e9', '#a855f7', '#64748b'],
+                    chart: { type: 'bar', height: 350, toolbar: { show: true }, fontFamily: "'DM Sans', 'Segoe UI', sans-serif" },
+                    colors: ['#203B37', '#5A8F76', '#C08B25', '#477A9B', '#C54B4B', '#3E735C', '#7AB394', '#D4A43C', '#5A7F8F', '#8DAA99', '#6D8F9E', '#8B6F46', '#74817C'],
                     plotOptions: { bar: { horizontal: false, columnWidth: '65%', borderRadius: 3 } },
                     dataLabels: { enabled: false },
                     xaxis: { categories: roomChart.categories, labels: { formatter: (value) => value ? formatMonth(value) : '' } },
@@ -780,7 +780,7 @@ function App() {
                   series={data.distribusi_asuransi.map((row) => row.total)}
                   options={{
                     labels: data.distribusi_asuransi.map((row) => row.jenis_asuransi),
-                    colors: ['#2563eb', '#14b8a6', '#f5b82e', '#8b5cf6'],
+                    colors: ['#203B37', '#5A8F76', '#C08B25', '#477A9B'],
                     legend: { position: 'bottom' },
                     dataLabels: { enabled: true, formatter: (value) => `${value.toFixed(1)}%` },
                     tooltip: { y: { formatter: (value, { seriesIndex }) => `${value} pasien (${data.distribusi_asuransi[seriesIndex].persentase}%)` } },

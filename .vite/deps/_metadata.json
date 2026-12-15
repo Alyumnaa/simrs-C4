@@ -1,0 +1,85 @@
+{
+  "hash": "e882f1aa",
+  "configHash": "3457e05c",
+  "lockfileHash": "e3b0c442",
+  "browserHash": "bd6e143a",
+  "optimized": {
+    "react": {
+      "src": "../../frontend/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "c80e062d",
+      "needsInterop": true
+    },
+    "react-dom": {
+      "src": "../../frontend/node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "be3c8136",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../frontend/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "d82b3ecf",
+      "needsInterop": true
+    },
+    "react/jsx-runtime": {
+      "src": "../../frontend/node_modules/react/jsx-runtime.js",
+      "file": "react_jsx-runtime.js",
+      "fileHash": "34b2eb3f",
+      "needsInterop": true
+    },
+    "exceljs": {
+      "src": "../../frontend/node_modules/exceljs/dist/exceljs.min.js",
+      "file": "exceljs.js",
+      "fileHash": "fb7d5e73",
+      "needsInterop": true
+    },
+    "jspdf": {
+      "src": "../../frontend/node_modules/jspdf/dist/jspdf.es.min.js",
+      "file": "jspdf.js",
+      "fileHash": "66b67e10",
+      "needsInterop": false
+    },
+    "jspdf-autotable": {
+      "src": "../../frontend/node_modules/jspdf-autotable/dist/jspdf.plugin.autotable.mjs",
+      "file": "jspdf-autotable.js",
+      "fileHash": "a3b1fa84",
+      "needsInterop": false
+    },
+    "react-apexcharts": {
+      "src": "../../frontend/node_modules/react-apexcharts/dist/react-apexcharts.esm.js",
+      "file": "react-apexcharts.js",
+      "fileHash": "2922f99f",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../frontend/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "b208677f",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "html2canvas.esm-XMAQQPK5": {
+      "file": "html2canvas__esm-XMAQQPK5.js"
+    },
+    "purify.es-MJ36D7F6": {
+      "file": "purify__es-MJ36D7F6.js"
+    },
+    "index.es-YLATU72T": {
+      "file": "index__es-YLATU72T.js"
+    },
+    "chunk-3AQPDNNI": {
+      "file": "chunk-3AQPDNNI.js"
+    },
+    "chunk-7Y4UBRAF": {
+      "file": "chunk-7Y4UBRAF.js"
+    },
+    "chunk-J6PEM74E": {
+      "file": "chunk-J6PEM74E.js"
+    },
+    "chunk-KEXKKQVW": {
+      "file": "chunk-KEXKKQVW.js"
+    }
+  }
+}

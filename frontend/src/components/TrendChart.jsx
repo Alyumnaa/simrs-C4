@@ -32,9 +32,9 @@ export default function TrendChart({ rows, categoryKey, valueKey, monthly = fals
       height: 300,
       toolbar: { show: true },
       zoom: { enabled: true, type: 'x', autoScaleYaxis: true },
-      fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
+      fontFamily: "'DM Sans', 'Segoe UI', sans-serif",
     },
-    colors: ['#2563eb'],
+    colors: ['#5A8F76'],
     dataLabels: { enabled: false },
     stroke: { curve: 'smooth', width: 2.5 },
     fill: {

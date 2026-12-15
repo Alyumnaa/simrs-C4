@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SIMRS IGD - Ruang Resusitasi &amp; Administrasi</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module">import './assets/js/app.js';</script>
   <script>
     tailwind.config = {
       theme: {
@@ -25,22 +27,30 @@
     };
   </script>
 </head>
-<body class="bg-sage-50 text-slate-800 min-h-screen flex flex-col">
-  <header class="bg-white border-b border-sage-200 sticky top-0 z-10">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-sage-600 text-white flex items-center justify-center font-bold">
-          IGD
-        </div>
-        <div>
-          <p class="text-xs uppercase tracking-wider text-sage-600 font-semibold">SIMRS • Jalur Kritis</p>
-          <h1 class="text-lg font-bold text-slate-800">Penanganan Segera di Ruang Resusitasi</h1>
-        </div>
-      </div>
-      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-sage-100 text-sage-700 hover:bg-sage-200 text-sm font-medium transition">
-        ← Kembali ke Pemeriksaan Awal
+<body class="flow-page bg-sage-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="topbar flow-page-header">
+    <div class="topbar-inner flow-page-top">
+      <a class="brand" href="morning-report.html" aria-label="Morning Report IGD beranda">
+        <span class="brand-mark" aria-hidden="true">IGD</span>
+        <span>
+          <span class="brand-name">RS ITS · IGD / Resusitasi</span>
+          <small class="brand-caption">Penanganan segera pasien kritis</small>
+        </span>
+      </a>
+      <a class="button button-primary header-primary-action" href="pemeriksaan-awal.html">
+        <span aria-hidden="true">＋</span> Registrasi Pasien
       </a>
     </div>
+    <nav class="section-nav flow-page-nav" aria-label="Navigasi utama IGD">
+      <a href="coba%20baru%20lagi.html">Ruangan IGD</a>
+      <a href="pemeriksaan-awal.html">Pemeriksaan Awal</a>
+      <a href="antrian-igd.html">Antrian</a>
+      <a href="nomor-antrian.html">Layar Antrian</a>
+      <a href="panggilan-serah-terima.html">Panggilan</a>
+      <a href="frontend/index.html">Laporan &amp; Statistik</a>
+      <a href="morning-report.html">Morning Report</a>
+      <button class="header-logout" type="button" data-logout>Keluar</button>
+    </nav>
   </header>
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
@@ -124,7 +134,10 @@
         keluhanUtama: catatan,
         status: 'Terhubung ke Pelayanan IGD (Ruang Resusitasi - ' + bed + ')'
       };
-      localStorage.setItem('simrs_igd_aktif', JSON.stringify(serahTerima));
+      const queue = window.SIMRSIGD.getQueue();
+      queue.push({ ...serahTerima, id: Date.now(), statusAntrian: serahTerima.status });
+      window.SIMRSIGD.saveQueue(queue);
+      window.SIMRSIGD.setActiveQueue(serahTerima);
 
       const box = document.getElementById('statusTerhubung');
       box.classList.remove('hidden');

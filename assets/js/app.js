@@ -1,3 +1,93 @@
+const SESSION_KEY = 'simrs_igd_session';
+const QUEUE_KEY = 'simrs_igd_antrian';
+const ACTIVE_QUEUE_KEY = 'simrs_igd_aktif';
+const pagePath = window.location.pathname.replace(/\\/g, '/');
+const appRoot = pagePath.includes('/frontend/') ? '../' : '';
+
+function readStorage(storage, key, fallback) {
+  try {
+    const value = storage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    console.error(`Gagal membaca data ${key}.`, error);
+    return fallback;
+  }
+}
+
+function writeStorage(storage, key, value) {
+  storage.setItem(key, JSON.stringify(value));
+}
+
+const SIMRSIGD = {
+  getSession() {
+    return readStorage(sessionStorage, SESSION_KEY, null) || readStorage(localStorage, SESSION_KEY, null);
+  },
+  setSession(username, remember) {
+    const session = { username, loginAt: new Date().toISOString() };
+    const storage = remember ? localStorage : sessionStorage;
+    writeStorage(storage, SESSION_KEY, session);
+    (remember ? sessionStorage : localStorage).removeItem(SESSION_KEY);
+  },
+  logout() {
+    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(SESSION_KEY);
+    window.location.replace(`${appRoot}login.html`);
+  },
+  getQueue() {
+    const queue = readStorage(localStorage, QUEUE_KEY, []);
+    return Array.isArray(queue) ? queue : [];
+  },
+  saveQueue(queue) {
+    writeStorage(localStorage, QUEUE_KEY, queue);
+  },
+  getActiveQueue() {
+    return readStorage(localStorage, ACTIVE_QUEUE_KEY, null);
+  },
+  setActiveQueue(record) {
+    writeStorage(localStorage, ACTIVE_QUEUE_KEY, record);
+  },
+};
+
+window.SIMRSIGD = SIMRSIGD;
+
+const pageName = window.location.pathname.split('/').pop() || 'index.html';
+const isLoginPage = pageName.toLowerCase() === 'login.html';
+const isIndexPage = pageName.toLowerCase() === 'index.html' && !pagePath.includes('/frontend/');
+const session = SIMRSIGD.getSession();
+
+if (isIndexPage) {
+  window.location.replace(session ? `${appRoot}coba%20baru%20lagi.html` : `${appRoot}login.html`);
+} else if (!isLoginPage && !session) {
+  window.location.replace(`${appRoot}login.html`);
+} else if (isLoginPage && session) {
+  window.location.replace(`${appRoot}coba%20baru%20lagi.html`);
+}
+
+function addSharedSessionControls() {
+  if (!session || isLoginPage) return;
+
+  document.querySelectorAll('[data-simrs-user]').forEach((element) => {
+    element.textContent = session.username;
+  });
+
+  document.querySelectorAll('[data-logout]').forEach((button) => {
+    button.addEventListener('click', SIMRSIGD.logout);
+  });
+
+  const nav = document.querySelector('nav[aria-label*="Navigasi"], nav.global-nav');
+  if (nav && !nav.querySelector('[data-logout]')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.logout = '';
+    button.className = 'shared-logout';
+    button.textContent = 'Keluar';
+    button.addEventListener('click', SIMRSIGD.logout);
+    nav.append(button);
+  }
+}
+
+addSharedSessionControls();
+
 const patients = [
   { name: 'Tn. Budiman K.', mrn: '01-24-55', age: '58 th', triage: 'P0', triageLabel: 'Meninggal / DOA', doctor: 'dr. Anton', consultant: 'dr. Joko, Sp.P', timeIn: '24/11 20:15', timeOut: '24/11 20:45', los: '30m', diagnosis: 'Henti Jantung (DOA)', flow: 'Kamar Jenazah', flowKey: 'pulang', issue: '—' },
   { name: 'An. Ahmad R.', mrn: '01-23-45', age: '12 th', triage: 'P1', triageLabel: 'Resusitasi', doctor: 'dr. Andi', consultant: 'dr. Budi, Sp.An', timeIn: '24/11 20:15', timeOut: '—', los: '22j 15m', diagnosis: 'Syok Sepsis + Pneumonia', flow: 'MRS → Ruang Transit', flowKey: 'transit', issue: 'Bed Rawat Inap Penuh' },
@@ -114,7 +204,6 @@ if (patientRows) {
     }
   });
 
-  document.querySelector('[data-logout]').addEventListener('click', () => { window.location.href = 'login.html'; });
 }
 
 const loginForm = document.querySelector('#login-form');
@@ -124,7 +213,10 @@ if (loginForm) {
     const message = document.querySelector('#login-message');
     if (!loginForm.reportValidity()) return;
     message.textContent = '';
-    window.location.href = 'index.html';
+    const username = document.querySelector('#email').value.trim();
+    const remember = loginForm.elements.remember.checked;
+    SIMRSIGD.setSession(username, remember);
+    window.location.href = `${appRoot}coba%20baru%20lagi.html`;
   });
 
   document.querySelector('[data-password-toggle]').addEventListener('click', (event) => {
