@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histori Transaksi · SIMRS IGD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f5;color:#203b37;font:15px/1.5 system-ui}
+header{background:#203b37;color:white}
+main,header div{max-width:1190px;margin:auto;padding:24px}
+header div,section,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header div{padding-block:16px}
+.logo{background:#b3ecd0;color:#203b37;font:bold 30px/36px system-ui;text-align:center;width:36px;border-radius:11px}
+header span:last-child{margin-left:auto;color:#bce4d2}
+h1,h2,p{margin:0}h1{letter-spacing:-1px;font-size:clamp(25px,4vw,34px)}
+p,small{color:#526963}small{font-size:13px;display:block}
+section,nav{margin:22px 0}
+article,aside,dialog{background:white;border:1px solid #dae5df;border-radius:16px}
+article{flex:1 1 130px;padding:17px 20px}
+article b{display:block;font-size:30px}
+article:first-child{background:#28594d;color:white}
+aside{overflow:hidden}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+th{font-size:13px;color:#496058;background:#e6eeea}
+td,th{padding:13px 16px;border-bottom:1px solid #e5ece9}
+tr:hover{background:#f6faf8}
+i{font:600 12px system-ui;display:inline-block;padding:6px 11px;border-radius:30px;background:#def4e7;color:#116347}
+.active{background:#fff0cd;color:#844508}
+footer{padding:14px 16px}
+footer span{margin-right:auto}
+button,input,select{font:inherit;padding:10px 13px;border-radius:9px;border:1px solid #becec6;background:white;color:#203b37}
+button{cursor:pointer;font-weight:600;color:#20634d}
+button:hover,.primary{background:#203b37;color:white}
+button:disabled{opacity:.4;cursor:default}
+label{font-size:13px;font-weight:600;flex:1 1 130px}
+input,select{width:100%;display:block;margin-top:5px;font:15px system-ui;min-height:44px}
+nav{align-items:end}
+dialog{width:min(480px,94vw);padding:26px;color:inherit}
+dialog::backdrop{background:#102e2b88}
+dt{font-size:13px;color:#526963}
+dd{margin:2px 0 12px;font-weight:600}
+@media(max-width:620px){main,header div{padding:14px}article{padding:12px}article b{font-size:24px}footer span{width:100%}td,th{padding:11px}header span:last-child{font-size:12px}}
+</style>
+<header><div><span class="logo">+</span><b>SIMRS &nbsp; / &nbsp; IGD</b><span>Prototipe · Data rekaan</span></div></header>
+<main>
+<h1>Histori Transaksi</h1>
+<p>Telusuri kunjungan pasien di Instalasi Gawat Darurat.</p>
+<section id="summary"></section>
+<nav id="tools" aria-label="Filter kunjungan"></nav>
+<aside>
+<div class="scroll" tabindex="0" aria-label="Daftar kunjungan">
+<table><thead><tr><th>Kunjungan</th><th>Pasien / No. RM</th><th>Masuk WIB</th><th>Ruangan terakhir</th><th>Status</th><th>Disposisi</th></tr></thead><tbody></tbody></table>
+</div>
+<footer><span id="info" aria-live="polite"></span><button id="prev">‹ Sebelumnya</button><button id="next">Berikutnya ›</button></footer>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const names=['Rani Utami','Bayu Pranata','Dewi Larasati','Imam Saputra','Rizki Maulana','Nadia Putri','Ayu Lestari','Agus Santoso','Wulan Sari','Fikri Aditya','Intan Pratiwi','Dimas Wibowo'];
+const pad=n=>String(n).padStart(2,'0');
+const stamp=new Date(Date.now()+7*3600000);
+const rows=Array.from({length:24},(_,i)=>{
+ const start=new Date(+stamp-(i*215+15)*60000);
+ const iso=d=>d.toISOString().slice(0,16).replace('T',' ');
+ const room=['P1','P2','P3'][i%3];
+ return {id:'IGD-'+(1024-i),name:names[i%12],rm:'RM-00'+pad(i%12+1),
+ start:iso(start),end:i<3?'':iso(new Date(+start+(65+i*3)*60000)),
+ first:room,last:i%4===0?'Observasi':room,status:i<3?'Aktif':'Selesai',
+ outcome:i<3?'—':['Pulang','Rawat Inap','Rujuk','Pulang'][i%4]};
+});
+const dateText=s=>s?s.slice(0,10).split('-').reverse().join('/')+' · '+s.slice(11):'—';
+let filtered=rows,page=0;
+const size=8;
+let detailCell=()=>'', columns=6;
+function render(){
+ const total=filtered.length,offset=page*size;
+ const active=filtered.filter(r=>r.status==='Aktif').length;
+ $('summary').innerHTML=[['Total kunjungan',total],['Masih aktif',active],['Selesai',total-active],['Rawat inap',filtered.filter(r=>r.outcome==='Rawat Inap').length]].map(([label,value])=>'<article>'+label+'<b>'+value+'</b></article>').join('');
+ document.querySelector('tbody').innerHTML=filtered.slice(offset,offset+size).map(r=>
+ `<tr><td>${r.id}</td><td><b>${r.name}</b><small>${r.rm}</small></td><td>${dateText(r.start)}</td><td>${r.last}</td><td><i class="${r.end?'':'active'}">${r.status}</i></td><td>${r.outcome}</td>${detailCell(r)}</tr>`).join('')||
+ `<tr><td colspan="${columns}">Tidak ada kunjungan yang cocok.</td></tr>`;
+ $('info').textContent=total?(offset+1)+'–'+Math.min(offset+size,total)+' dari '+total+' kunjungan':'0 kunjungan';
+ $('prev').disabled=page===0;
+ $('next').disabled=offset+size>=total;
+}
+$('prev').onclick=()=>{page--;render()};
+$('next').onclick=()=>{page++;render()};
+render();
+</script>
+</html>
