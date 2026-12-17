@@ -88,4 +88,29 @@ $('prev').onclick=()=>{page--;render()};
 $('next').onclick=()=>{page++;render()};
 render();
 </script>
+<script>
+$('tools').innerHTML=`
+<label>Cari pasien atau nomor<input type="search" id="q" placeholder="Nama, RM, IGD"></label>
+<label>Mulai<input type="date" id="from"></label>
+<label>Sampai<input type="date" id="to"></label>
+<label>Ruangan<select id="room"><option value="">Semua</option><option>P1</option><option>P2</option><option>P3</option><option>Observasi</option></select></label>
+<label>Status<select id="state"><option value="">Semua</option><option>Aktif</option><option>Selesai</option></select></label>
+<button id="reset">Reset</button>`;
+function applyFilters(){
+ const q=$('q').value.toLowerCase().trim(),a=$('from').value,b=$('to').value;
+ const room=$('room').value,state=$('state').value;
+ filtered=rows.filter(r=>{
+  const day=r.start.slice(0,10);
+  return [r.name,r.id,r.rm].some(s=>s.toLowerCase().includes(q))&&
+   (!a||day>=a)&&(!b||day<=b)&&(!room||r.last===room)&&(!state||r.status===state);
+ });
+ page=0;render();
+ if(a&&b&&a>b)$('info').textContent='Tanggal akhir harus sama atau sesudah tanggal mulai.';
+}
+$('tools').oninput=applyFilters;
+$('reset').onclick=()=>{
+ for(const input of document.querySelectorAll('nav input,nav select'))input.value='';
+ applyFilters();
+};
+</script>
 </html>
