@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMRS IGD - Ruang Resusitasi &amp; Administrasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              50: '#F6F9F7',
+              100: '#EBF1EC',
+              200: '#D4E2D7',
+              400: '#8FA893',
+              500: '#6B8E73',
+              600: '#55745C',
+              700: '#425B47'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-sage-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-sage-200 sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sage-600 text-white flex items-center justify-center font-bold">
+          IGD
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-sage-600 font-semibold">SIMRS • Jalur Kritis</p>
+          <h1 class="text-lg font-bold text-slate-800">Penanganan Segera di Ruang Resusitasi</h1>
+        </div>
+      </div>
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-sage-100 text-sage-700 hover:bg-sage-200 text-sm font-medium transition">
+        ← Kembali ke Pemeriksaan Awal
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+    <div class="bg-white rounded-2xl border border-sage-200 shadow-sm p-6 md:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-sage-100">
+        <span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold">
+          Kondisi Kritis = Ya • Prioritas Darurat
+        </span>
+        <span id="infoPetugasAwal" class="text-xs text-slate-500"></span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-sage-50 border border-sage-200 rounded-xl p-4">
+          <p class="text-xs font-semibold uppercase text-sage-700 mb-1">Langkah 1</p>
+          <h2 class="font-bold text-slate-800">Penanganan Segera di Ruang Resusitasi</h2>
+          <p class="text-sm text-slate-600 mt-1">Stabilisasi airway, breathing, circulation langsung oleh tim medis IGD.</p>
+        </div>
+        <div class="bg-sage-50 border border-sage-200 rounded-xl p-4">
+          <p class="text-xs font-semibold uppercase text-sage-700 mb-1">Langkah 2</p>
+          <h2 class="font-bold text-slate-800">Petugas Melengkapi Data Administrasi</h2>
+          <p class="text-sm text-slate-600 mt-1">Pendataan identitas dan penjamin dilakukan paralel tanpa menunda tindakan.</p>
+        </div>
+      </div>
+
+      <form id="resusitasiForm" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Pasien / Mr. X</label>
+            <input type="text" id="namaKritis" required placeholder="Contoh: Tn. Hendra (atau Mr. X-04)"
+              class="w-full rounded-xl border border-sage-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage-400" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Bed / Zona Resusitasi</label>
+            <select id="bedResusitasi" class="w-full rounded-xl border border-sage-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage-400 bg-white">
+              <option value="Resusitasi Bed 01">Resusitasi Bed 01</option>
+              <option value="Resusitasi Bed 02">Resusitasi Bed 02</option>
+              <option value="Resusitasi Bed 03">Resusitasi Bed 03</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Kelengkapan Administrasi &amp; Tindakan Awal</label>
+          <textarea id="catatanResusitasi" rows="3" required placeholder="Contoh: Oksigenasi NRM 10 Lpm, akses IV terpasang, identitas keluarga sedang diverifikasi..."
+            class="w-full rounded-xl border border-sage-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <a href="panggilan-serah-terima.html" class="text-sm text-sage-700 hover:underline font-medium">
+            Lihat Halaman Serah Terima IGD →
+          </a>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-semibold transition cursor-pointer">
+            Selesai / Terhubung ke Pelayanan IGD
+          </button>
+        </div>
+      </form>
+
+      <div id="statusTerhubung" class="hidden bg-sage-100 border border-sage-400 rounded-xl p-4 text-sage-800">
+        <p class="font-bold">✓ Selesai / Terhubung ke Pelayanan IGD</p>
+        <p id="detailTerhubung" class="text-sm mt-1"></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const awal = JSON.parse(localStorage.getItem('simrs_igd_awal') || 'null');
+    if (awal) {
+      document.getElementById('infoPetugasAwal').textContent = `Pemeriksaan awal oleh: ${awal.petugasAwal || '-'}`;
+    }
+
+    document.getElementById('resusitasiForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nama = document.getElementById('namaKritis').value.trim();
+      const bed = document.getElementById('bedResusitasi').value;
+      const catatan = document.getElementById('catatanResusitasi').value.trim();
+
+      const serahTerima = {
+        nomorAntrian: 'KRT-01',
+        namaPasien: nama,
+        kategoriTriase: 'Prioritas Tinggi (Resusitasi)',
+        keluhanUtama: catatan,
+        status: 'Terhubung ke Pelayanan IGD (Ruang Resusitasi - ' + bed + ')'
+      };
+      localStorage.setItem('simrs_igd_aktif', JSON.stringify(serahTerima));
+
+      const box = document.getElementById('statusTerhubung');
+      box.classList.remove('hidden');
+      document.getElementById('detailTerhubung').textContent =
+        `Pasien "${nama}" di ${bed} telah terhubung ke Pelayanan IGD. Data administrasi & tindakan tersimpan.`;
+    });
+  </script>
+</body>
+</html>
