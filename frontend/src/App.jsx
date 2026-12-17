@@ -510,7 +510,7 @@ function App() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch('/data-dummy-kunjungan-igd.csv');
+      const response = await fetch('./data-dummy-kunjungan-igd.csv');
       if (!response.ok) throw new Error('File contoh tidak dapat dimuat.');
       const records = parseCsv(await response.text());
       const rows = normalizeVisitRows(records);
@@ -745,7 +745,7 @@ function App() {
               <button className="secondary-button" type="button" onClick={loadSample} disabled={loading}>
                 Muat Data Contoh
               </button>
-              <a className="secondary-button inline-flex items-center no-underline" href="/data-dummy-kunjungan-igd.csv" download>
+              <a className="secondary-button inline-flex items-center no-underline" href="./data-dummy-kunjungan-igd.csv" download>
                 Unduh File Contoh
               </a>
               {importedRows && (
