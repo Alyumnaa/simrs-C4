@@ -19,19 +19,25 @@
   --green:#57966a;
   --black:#34383a;
 }
+
 * {box-sizing:border-box}
+
 body {
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
 }
+
 button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+
 header {
   background:white;
-  padding:20px 5% 0;
+  padding:20px 5%;
   border-bottom:1px solid var(--line);
 }
+
 .header-top {
   display:flex;
   justify-content:space-between;
@@ -39,29 +45,22 @@ header {
   gap:12px;
   flex-wrap:wrap;
 }
+
 h1 {color:var(--dark);font-size:25px}
-nav {display:flex;gap:22px;overflow-x:auto}
-nav button {
-  border:none;
-  background:none;
-  padding:14px 0;
-  cursor:pointer;
-  color:#657268;
-  white-space:nowrap;
+
+main {
+  max-width:1450px;
+  margin:auto;
+  padding:25px 4%;
 }
-nav button.active {
-  color:var(--dark);
-  border-bottom:3px solid var(--sage);
-  font-weight:bold;
-}
-main {max-width:1450px;margin:auto;padding:25px 4%}
-button {cursor:pointer}
+
 .btn {
   border:none;
   padding:11px 15px;
   border-radius:6px;
   font-weight:bold;
 }
+
 .primary {background:var(--dark);color:white}
 .primary:hover {background:#3c5142}
 .secondary {background:var(--light);color:var(--dark)}
@@ -70,19 +69,24 @@ button {cursor:pointer}
   border:1px solid var(--line);
   color:var(--text);
 }
+
 .toolbar {
   display:flex;
   gap:10px;
   flex-wrap:wrap;
   margin-bottom:18px;
 }
+
 .search {
   flex:1;
   min-width:220px;
   padding:13px;
   border:1px solid var(--line);
   border-radius:7px;
+  background:white;
+  color:var(--text);
 }
+
 .toolbar select {
   padding:12px;
   border:1px solid var(--line);
@@ -90,26 +94,31 @@ button {cursor:pointer}
   background:white;
   color:var(--text);
 }
+
 .stats {
   display:grid;
   grid-template-columns:repeat(5,1fr);
   gap:12px;
   margin-bottom:20px;
 }
+
 .stat {
   background:white;
   border:1px solid var(--line);
   padding:15px;
   border-radius:8px;
 }
+
 .stat small {color:#78847b}
 .stat h2 {margin:10px 0 0;font-size:26px}
+
 .triage-summary {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:10px;
   margin-bottom:20px;
 }
+
 .triage-box {
   padding:14px;
   border-radius:8px;
@@ -118,17 +127,21 @@ button {cursor:pointer}
   justify-content:space-between;
   font-weight:bold;
 }
+
 .p1 {background:var(--red)}
 .p2 {background:var(--yellow);color:#302715}
 .p3 {background:var(--green)}
 .p4 {background:var(--black)}
+
 .room-header {
   background:var(--dark);
   color:white;
   padding:18px;
   border-radius:8px 8px 0 0;
 }
+
 .room-header h2 {margin:0 0 6px}
+
 .panel {
   background:white;
   padding:20px;
@@ -136,6 +149,7 @@ button {cursor:pointer}
   border-radius:0 0 8px 8px;
   margin-bottom:20px;
 }
+
 .panel-head {
   display:flex;
   justify-content:space-between;
@@ -144,11 +158,13 @@ button {cursor:pointer}
   flex-wrap:wrap;
   margin-bottom:15px;
 }
+
 .bed-grid {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:13px;
 }
+
 .bed {
   padding:14px;
   border:1px solid #dce5dc;
@@ -156,30 +172,37 @@ button {cursor:pointer}
   background:#f8faf7;
   min-height:130px;
 }
+
 .bed.occupied {
   background:#edf4ec;
   border:2px solid var(--sage);
 }
+
 .bed.p4bed {
   background:#eeeeee;
   border-color:var(--black);
 }
+
 .bed-top {
   display:flex;
   justify-content:space-between;
   align-items:center;
 }
+
 .bed-name {font-weight:bold;color:var(--dark)}
+
 .bed-status {
   font-size:11px;
   padding:5px 8px;
   border-radius:20px;
   background:#e5ebe4;
 }
+
 .bed-status.p1 {background:#fff0ef;color:#b53a3a}
 .bed-status.p2 {background:#fff7e5;color:#8a6513}
 .bed-status.p3 {background:#edf7ef;color:#367448}
 .bed-status.p4 {background:#eceeef;color:#34383a}
+
 .bed-visual {
   height:35px;
   margin:12px 0;
@@ -187,22 +210,27 @@ button {cursor:pointer}
   background:white;
   border-radius:6px;
 }
+
 .occupied .bed-visual {
   background:#dcebdc;
   border-color:var(--sage);
 }
+
 .bed-patient {
   font-size:12px;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
 }
+
 .bed-info {
   font-size:11px;
   color:#78847b;
   margin-top:5px;
 }
+
 .patient-list {display:grid;gap:12px}
+
 .patient-card {
   background:white;
   border:1px solid var(--line);
@@ -210,22 +238,27 @@ button {cursor:pointer}
   padding:16px;
   border-radius:8px;
 }
+
 .patient-card[data-triage="P1"] {border-left-color:var(--red)}
 .patient-card[data-triage="P2"] {border-left-color:var(--yellow)}
 .patient-card[data-triage="P3"] {border-left-color:var(--green)}
 .patient-card[data-triage="P4"] {border-left-color:var(--black)}
+
 .patient-main {
   display:grid;
   grid-template-columns:1.3fr 1fr 1fr auto;
   gap:12px;
   align-items:center;
 }
+
 .patient-name {font-weight:bold}
+
 .patient-meta {
   color:#78847b;
   font-size:12px;
   margin-top:5px;
 }
+
 .tag {
   display:inline-block;
   padding:6px 9px;
@@ -233,38 +266,54 @@ button {cursor:pointer}
   font-size:11px;
   font-weight:bold;
 }
+
 .tag.p1 {background:#fff0ef;color:#b53a3a}
 .tag.p2 {background:#fff7e5;color:#8a6513}
 .tag.p3 {background:#edf7ef;color:#367448}
 .tag.p4 {background:#eceeef;color:#34383a}
+
 .patient-actions {
   display:flex;
   gap:6px;
   flex-wrap:wrap;
 }
-.patient-actions button {font-size:11px;padding:9px}
+
+.patient-actions button {
+  font-size:10px;
+  padding:9px;
+}
+
+.delete-btn {
+  color:#bd4141;
+  background:#fff0ef;
+  border:1px solid #f2d3d0;
+}
+
 .patient-extra {
   display:flex;
   gap:8px;
   flex-wrap:wrap;
   margin-top:13px;
 }
+
 .patient-extra span {
   background:#f4f6f3;
   padding:7px;
   border-radius:5px;
   font-size:11px;
 }
+
 .modal-bg {
   position:fixed;
   inset:0;
-  background:#0008;
+  background:#0009;
   display:flex;
   align-items:center;
   justify-content:center;
   padding:15px;
   z-index:100;
 }
+
 .modal {
   background:white;
   width:650px;
@@ -274,34 +323,48 @@ button {cursor:pointer}
   border-radius:12px;
   padding:23px;
 }
+
 .modal h2 {color:var(--dark);margin-top:0}
+
 .form-grid {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:13px;
 }
+
 .field {margin-bottom:12px}
+
 .field label {
   display:block;
   font-size:12px;
   font-weight:bold;
   margin-bottom:6px;
 }
-.field input,.field select,.field textarea {
+
+.field input,
+.field select,
+.field textarea {
   width:100%;
   padding:11px;
   border:1px solid var(--line);
   border-radius:6px;
+  background:white;
+  color:var(--text);
 }
+
 .field textarea {min-height:85px}
 .full {grid-column:1/-1}
+
 .modal-actions {
   display:flex;
   justify-content:flex-end;
   gap:9px;
   margin-top:15px;
+  flex-wrap:wrap;
 }
+
 .hidden {display:none!important}
+
 .notice {
   background:var(--light);
   padding:12px;
@@ -310,6 +373,7 @@ button {cursor:pointer}
   margin-top:12px;
   line-height:1.5;
 }
+
 .empty {
   padding:25px;
   text-align:center;
@@ -318,11 +382,34 @@ button {cursor:pointer}
   border-radius:7px;
   grid-column:1/-1;
 }
+
+.file-box {
+  padding:15px;
+  border:1px dashed var(--sage);
+  border-radius:8px;
+  background:#f8faf7;
+  margin:12px 0;
+}
+
+.file-name {
+  font-size:12px;
+  margin-top:10px;
+  overflow-wrap:anywhere;
+}
+
+.file-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
 @media(max-width:950px) {
   .stats {grid-template-columns:repeat(2,1fr)}
   .bed-grid {grid-template-columns:repeat(3,1fr)}
   .patient-main {grid-template-columns:1fr 1fr}
 }
+
 @media(max-width:600px) {
   .bed-grid {grid-template-columns:repeat(2,1fr)}
   .triage-summary {grid-template-columns:repeat(2,1fr)}
@@ -341,15 +428,6 @@ button {cursor:pointer}
       + Registrasi Pasien
     </button>
   </div>
-
-  <nav>
-    <button class="active" onclick="showTab('ruangan',this)">✚ Ruangan IGD</button>
-    <button onclick="showTab('ambulans',this)">🚑 Ambulans</button>
-    <button onclick="showTab('histori',this)">Histori Transaksi</button>
-    <button onclick="showTab('antrian',this)">Antrian</button>
-    <button onclick="showTab('laporan',this)">Laporan & Statistik</button>
-    <button onclick="showTab('morning',this)">Morning Report</button>
-  </nav>
 </header>
 
 <main>
@@ -357,7 +435,10 @@ button {cursor:pointer}
 <section id="ruangan">
 
 <div class="toolbar">
-  <input id="search" class="search"
+
+  <input
+    id="search"
+    class="search"
     placeholder="Cari nama pasien, nomor RM, atau bed..."
     oninput="render()">
 
@@ -368,29 +449,36 @@ button {cursor:pointer}
     <option value="P3">P3 - Hijau</option>
     <option value="P4">P4 - Hitam</option>
   </select>
+
 </div>
 
 <div class="stats">
+
   <div class="stat">
     <small>Total Pasien</small>
     <h2 id="total">0</h2>
   </div>
+
   <div class="stat">
     <small>Bed Terisi</small>
     <h2 id="filled">0</h2>
   </div>
+
   <div class="stat">
     <small>Bed Kosong</small>
     <h2 id="empty">0</h2>
   </div>
+
   <div class="stat">
     <small>File RM Belum Konfirmasi</small>
     <h2 id="rmCount">0</h2>
   </div>
+
   <div class="stat">
     <small>Pemeriksaan Tercatat</small>
     <h2 id="examCount">0</h2>
   </div>
+
 </div>
 
 <div class="triage-summary">
@@ -406,29 +494,28 @@ button {cursor:pointer}
 </div>
 
 <div class="panel">
+
   <div class="panel-head">
     <h3>Peta Ketersediaan Bed</h3>
-    <button class="btn secondary" onclick="addBed()">+ Tambah Bed</button>
+    <button class="btn secondary" onclick="addBed()">
+      + Tambah Bed
+    </button>
   </div>
+
   <div id="bedGrid" class="bed-grid"></div>
+
   <div class="notice">
     Bed akan mengikuti hasil pencarian dan filter triase.
     Klik bed yang terisi untuk membuka data pasien.
   </div>
+
 </div>
 
 <h3>Daftar Pasien IGD</h3>
+
 <div id="patientList" class="patient-list"></div>
 
 </section>
-
-<section id="other" class="hidden">
-  <div class="panel">
-    <h2 id="otherTitle"></h2>
-    <p>Menu ini dapat dikembangkan pada tahap selanjutnya.</p>
-  </div>
-</section>
-
 </main>
 
 <div id="modalBg" class="modal-bg hidden">
@@ -440,11 +527,13 @@ button {cursor:pointer}
 
 <script>
 
-// =================================
-// 1. DATABASE LOKAL
-// =================================
+// ========================================
+// 1. PENYIMPANAN DATA
+// ========================================
 
 const KEY = "igd_dashboard_data_v3";
+const DB_NAME = "IGD_File_Database";
+const DB_STORE = "rekam_medis";
 
 const defaultData = {
   beds:Array.from({length:12},(_,i)=>({
@@ -457,15 +546,28 @@ const defaultData = {
 
 let data = loadData();
 let editingId = null;
+let db = null;
 
-// =================================
-// 2. LOAD DAN SIMPAN DATA
-// =================================
+// ========================================
+// 2. LOCAL STORAGE
+// ========================================
 
 function loadData() {
   try {
     const saved = localStorage.getItem(KEY);
-    return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultData));
+
+    if(saved) {
+      const parsed = JSON.parse(saved);
+
+      if(!Array.isArray(parsed.beds)) parsed.beds = defaultData.beds;
+      if(!Array.isArray(parsed.patients)) parsed.patients = [];
+      if(!Array.isArray(parsed.history)) parsed.history = [];
+
+      return parsed;
+    }
+
+    return JSON.parse(JSON.stringify(defaultData));
+
   } catch(error) {
     console.error(error);
     return JSON.parse(JSON.stringify(defaultData));
@@ -475,144 +577,306 @@ function loadData() {
 function save() {
   try {
     localStorage.setItem(KEY,JSON.stringify(data));
-
-    const check = localStorage.getItem(KEY);
-    if(!check) throw new Error("Data tidak ditemukan setelah disimpan.");
-
     return true;
   } catch(error) {
     alert("Gagal menyimpan data: "+error.message);
-    console.error(error);
     return false;
   }
 }
 
-// =================================
-// 3. FUNGSI PENDUKUNG
-// =================================
+// ========================================
+// 3. DATABASE FILE REKAM MEDIS
+// ========================================
+
+function openDatabase() {
+
+  return new Promise((resolve,reject)=>{
+
+    const request = indexedDB.open(DB_NAME,1);
+
+    request.onupgradeneeded = function(event) {
+
+      const database = event.target.result;
+
+      if(!database.objectStoreNames.contains(DB_STORE)) {
+        database.createObjectStore(DB_STORE,{
+          keyPath:"patientId"
+        });
+      }
+
+    };
+
+    request.onsuccess = function(event) {
+      db = event.target.result;
+      resolve(db);
+    };
+
+    request.onerror = function() {
+      reject(request.error);
+    };
+
+  });
+
+}
+
+function saveFileToDB(patientId,file) {
+
+  return new Promise((resolve,reject)=>{
+
+    const transaction = db.transaction(DB_STORE,"readwrite");
+    const store = transaction.objectStore(DB_STORE);
+
+    store.put({
+      patientId:patientId,
+      file:file,
+      fileName:file.name,
+      fileType:file.type,
+      fileSize:file.size
+    });
+
+    transaction.oncomplete = ()=>resolve(true);
+    transaction.onerror = ()=>reject(transaction.error);
+
+  });
+
+}
+
+function getFileFromDB(patientId) {
+
+  return new Promise((resolve,reject)=>{
+
+    const transaction = db.transaction(DB_STORE,"readonly");
+    const store = transaction.objectStore(DB_STORE);
+    const request = store.get(patientId);
+
+    request.onsuccess = ()=>resolve(request.result||null);
+    request.onerror = ()=>reject(request.error);
+
+  });
+
+}
+
+function removeFileFromDB(patientId) {
+
+  return new Promise((resolve,reject)=>{
+
+    const transaction = db.transaction(DB_STORE,"readwrite");
+
+    transaction.objectStore(DB_STORE).delete(patientId);
+
+    transaction.oncomplete = ()=>resolve(true);
+    transaction.onerror = ()=>reject(transaction.error);
+
+  });
+
+}
+
+// ========================================
+// 4. FUNGSI PENDUKUNG
+// ========================================
 
 function escapeHTML(value) {
+
   return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
+
 }
 
 function formatDate(value) {
+
   if(!value) return "-";
+
   return new Date(value).toLocaleString("id-ID",{
-    day:"2-digit",month:"long",year:"numeric",
-    hour:"2-digit",minute:"2-digit"
+    day:"2-digit",
+    month:"long",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
   });
+
 }
 
 function getBed(id) {
-  return data.beds.find(b=>b.id===id);
+  return data.beds.find(b=>Number(b.id)===Number(id));
 }
 
 function getPatientBed(id) {
-  return data.patients.find(p=>Number(p.bedId)===Number(id));
+
+  return data.patients.find(p=>
+    Number(p.bedId)===Number(id)
+  );
+
 }
 
 function triageText(t) {
+
   return {
     P1:"Merah - Gawat Darurat",
     P2:"Kuning - Darurat, Tidak Gawat",
     P3:"Hijau - Tidak Gawat Darurat",
     P4:"Hitam - Meninggal / Tidak Ada Harapan Hidup"
   }[t]||t;
+
 }
 
 function toLocal(value) {
-  const d=new Date(value);
-  const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);
+
+  const d = new Date(value);
+
+  if(isNaN(d.getTime())) return "";
+
+  const local = new Date(
+    d.getTime()-d.getTimezoneOffset()*60000
+  );
+
   return local.toISOString().slice(0,16);
+
 }
 
-// =================================
-// 4. REGISTRASI PASIEN
-// =================================
+// ========================================
+// 5. REGISTRASI DAN EDIT PASIEN
+// ========================================
 
 function openPatient(id=null) {
 
-  editingId=id;
+  editingId = id;
 
-  const p=id?data.patients.find(x=>x.id===id):null;
+  const p = id
+    ?data.patients.find(x=>x.id===id)
+    :null;
 
-  const available=data.beds.filter(b=>{
-    const occupant=getPatientBed(b.id);
+  if(id&&!p) return;
+
+  const available = data.beds.filter(b=>{
+
+    const occupant = getPatientBed(b.id);
+
     return !occupant||occupant.id===id;
+
   });
 
-  const options=available.map(b=>
-    `<option value="${b.id}" ${
-      p&&Number(p.bedId)===b.id?"selected":""
-    }>${escapeHTML(b.label)}</option>`
-  ).join("");
+  const options = available.map(b=>`
 
-  document.getElementById("modalTitle").textContent=
-    p?"Pemeriksaan dan Data Pasien":"Registrasi Pasien";
+    <option value="${b.id}"
+      ${p&&Number(p.bedId)===b.id?"selected":""}>
+      ${escapeHTML(b.label)}
+    </option>
 
-  document.getElementById("modalBody").innerHTML=`
+  `).join("");
+
+  document.getElementById("modalTitle").textContent =
+    p?"Edit Data Pasien":"Registrasi Pasien";
+
+  document.getElementById("modalBody").innerHTML = `
 
   <form id="patientForm" onsubmit="savePatient(event)">
+
     <div class="form-grid">
 
       <div class="field">
         <label>Nama Pasien *</label>
-        <input id="name" required value="${escapeHTML(p?.name||"")}">
+        <input
+          id="name"
+          required
+          value="${escapeHTML(p?.name||"")}">
       </div>
 
       <div class="field">
         <label>Nomor Rekam Medis</label>
-        <input id="rm" value="${escapeHTML(p?.rm||"")}">
+        <input
+          id="rm"
+          value="${escapeHTML(p?.rm||"")}">
       </div>
 
       <div class="field">
         <label>Usia</label>
-        <input id="age" type="number" min="0"
+        <input
+          id="age"
+          type="number"
+          min="0"
           value="${escapeHTML(p?.age||"")}">
       </div>
 
       <div class="field">
         <label>Jenis Kelamin</label>
         <select id="sex">
+
           <option value="">Pilih</option>
-          <option ${p?.sex==="Laki-laki"?"selected":""}>Laki-laki</option>
-          <option ${p?.sex==="Perempuan"?"selected":""}>Perempuan</option>
+
+          <option value="Laki-laki"
+            ${p?.sex==="Laki-laki"?"selected":""}>
+            Laki-laki
+          </option>
+
+          <option value="Perempuan"
+            ${p?.sex==="Perempuan"?"selected":""}>
+            Perempuan
+          </option>
+
         </select>
       </div>
 
       <div class="field">
         <label>Kategori Triase *</label>
+
         <select id="triage" required>
-          <option value="P1" ${p?.triage==="P1"?"selected":""}>P1 - Merah</option>
-          <option value="P2" ${p?.triage==="P2"?"selected":""}>P2 - Kuning</option>
-          <option value="P3" ${p?.triage==="P3"?"selected":""}>P3 - Hijau</option>
-          <option value="P4" ${p?.triage==="P4"?"selected":""}>P4 - Hitam</option>
+
+          <option value="P1" ${p?.triage==="P1"?"selected":""}>
+            P1 - Merah
+          </option>
+
+          <option value="P2" ${p?.triage==="P2"?"selected":""}>
+            P2 - Kuning
+          </option>
+
+          <option value="P3" ${p?.triage==="P3"?"selected":""}>
+            P3 - Hijau
+          </option>
+
+          <option value="P4" ${p?.triage==="P4"?"selected":""}>
+            P4 - Hitam
+          </option>
+
         </select>
       </div>
 
       <div class="field">
         <label>Penempatan Bed</label>
+
         <select id="bed">
+
           <option value="">Belum ditempatkan</option>
+
           ${options}
+
         </select>
       </div>
 
       <div class="field full">
         <label>Waktu Masuk</label>
-        <input id="arrival" type="datetime-local"
+
+        <input
+          id="arrival"
+          type="datetime-local"
           value="${toLocal(p?.arrival||new Date().toISOString())}">
       </div>
 
       <div class="field full">
         <label>Catatan Pemeriksaan</label>
-        <textarea id="exam" placeholder="Masukkan hasil pemeriksaan...">${escapeHTML(p?.exam||"")}</textarea>
+
+        <textarea
+          id="exam"
+          placeholder="Masukkan hasil pemeriksaan...">${escapeHTML(p?.exam||"")}</textarea>
       </div>
 
       <div class="field full">
         <label>Catatan Tambahan</label>
+
         <textarea id="notes">${escapeHTML(p?.notes||"")}</textarea>
       </div>
 
@@ -620,460 +884,909 @@ function openPatient(id=null) {
 
     <div class="notice">
       Waktu update terakhir akan tercatat otomatis setelah data disimpan.
-      Penentuan triase dilakukan oleh petugas klinis berwenang.
+      Penentuan kategori triase dilakukan oleh petugas klinis berwenang.
     </div>
 
     <div class="modal-actions">
-      <button type="button" class="btn outline" onclick="closeModal()">Batal</button>
-      <button type="submit" class="btn primary">Simpan Data</button>
+
+      <button
+        type="button"
+        class="btn outline"
+        onclick="closeModal()">
+        Batal
+      </button>
+
+      <button type="submit" class="btn primary">
+        Simpan Data
+      </button>
+
     </div>
+
   </form>
+
   `;
 
   document.getElementById("modalBg").classList.remove("hidden");
+
 }
 
-// =================================
-// 5. PROSES SIMPAN PASIEN
-// =================================
+// ========================================
+// 6. SIMPAN PASIEN
+// ========================================
 
 function savePatient(event) {
 
   event.preventDefault();
 
-  try {
+  const id = editingId||"IGD-"+Date.now();
 
-    const id=editingId||"IGD-"+Date.now();
-    const old=data.patients.find(p=>p.id===id);
+  const old = data.patients.find(p=>p.id===id);
 
-    const bedValue=document.getElementById("bed").value;
-    const bedId=bedValue?Number(bedValue):null;
+  const bedValue = document.getElementById("bed").value;
+  const bedId = bedValue?Number(bedValue):null;
 
-    if(bedId!==null) {
-      const occupied=data.patients.some(p=>
-        p.id!==id&&Number(p.bedId)===bedId
-      );
+  if(bedId!==null) {
 
-      if(occupied) {
-        alert("Bed tersebut sudah ditempati pasien lain!");
-        return;
-      }
-    }
+    const occupied = data.patients.some(p=>
+      p.id!==id&&Number(p.bedId)===bedId
+    );
 
-    const arrivalValue=document.getElementById("arrival").value;
-
-    const patient={
-      ...(old||{}),
-      id:id,
-      name:document.getElementById("name").value.trim(),
-      rm:document.getElementById("rm").value.trim()||"-",
-      age:document.getElementById("age").value,
-      sex:document.getElementById("sex").value,
-      triage:document.getElementById("triage").value,
-      bedId:bedId,
-      arrival:arrivalValue
-        ?new Date(arrivalValue).toISOString()
-        :new Date().toISOString(),
-      updated:new Date().toISOString(),
-      exam:document.getElementById("exam").value,
-      notes:document.getElementById("notes").value
-    };
-
-    if(patient.triage==="P4") {
-      if(!confirm(
-        "Pastikan kategori P4 telah ditetapkan oleh petugas klinis berwenang. Lanjutkan?"
-      )) return;
-    }
-
-    if(old) {
-      data.patients=data.patients.map(p=>p.id===id?patient:p);
-    } else {
-      data.patients.push(patient);
-    }
-
-    data.history.unshift({
-      time:new Date().toISOString(),
-      patient:id,
-      action:old?"Pembaruan data pasien":"Registrasi pasien"
-    });
-
-    if(!save()) {
-      if(old) {
-        data.patients=data.patients.map(p=>p.id===id?old:p);
-      } else {
-        data.patients=data.patients.filter(p=>p.id!==id);
-      }
+    if(occupied) {
+      alert("Bed tersebut sudah ditempati pasien lain!");
       return;
     }
 
-    alert("Data pasien berhasil disimpan!");
-    closeModal();
-    render();
-
-  } catch(error) {
-    console.error(error);
-    alert("Terjadi kesalahan saat menyimpan: "+error.message);
   }
+
+  const arrivalValue = document.getElementById("arrival").value;
+
+  const patient = {
+
+    ...(old||{}),
+
+    id:id,
+
+    name:document.getElementById("name").value.trim(),
+
+    rm:document.getElementById("rm").value.trim()||"-",
+
+    age:document.getElementById("age").value,
+
+    sex:document.getElementById("sex").value,
+
+    triage:document.getElementById("triage").value,
+
+    bedId:bedId,
+
+    arrival:arrivalValue
+      ?new Date(arrivalValue).toISOString()
+      :new Date().toISOString(),
+
+    updated:new Date().toISOString(),
+
+    exam:document.getElementById("exam").value,
+
+    notes:document.getElementById("notes").value
+
+  };
+
+  if(patient.triage==="P4") {
+
+    if(!confirm(
+      "Pastikan kategori P4 telah ditetapkan petugas klinis berwenang. Lanjutkan?"
+    )) return;
+
+  }
+
+  const previousPatients = [...data.patients];
+
+  if(old) {
+
+    data.patients = data.patients.map(p=>
+      p.id===id?patient:p
+    );
+
+  } else {
+
+    data.patients.push(patient);
+
+  }
+
+  data.history.unshift({
+
+    time:new Date().toISOString(),
+
+    patient:id,
+
+    action:old?"Pembaruan data pasien":"Registrasi pasien"
+
+  });
+
+  if(!save()) {
+
+    data.patients = previousPatients;
+    return;
+
+  }
+
+  alert("Data pasien berhasil disimpan!");
+
+  closeModal();
+  render();
+
 }
 
-// =================================
-// 6. PEMERIKSAAN
-// =================================
+// ========================================
+// 7. PEMERIKSAAN PASIEN
+// ========================================
 
 function examination(id) {
   openPatient(id);
 }
 
-// =================================
-// 7. FILE REKAM MEDIS
-// =================================
+// ========================================
+// 8. FILE REKAM MEDIS
+// ========================================
 
-function openFile(id) {
+async function openFile(id) {
 
-  const p=data.patients.find(x=>x.id===id);
+  const p = data.patients.find(x=>x.id===id);
+
   if(!p) return;
 
-  document.getElementById("modalTitle").textContent="File RM - "+p.name;
+  document.getElementById("modalTitle").textContent =
+    "File RM - "+p.name;
 
-  document.getElementById("modalBody").innerHTML=`
+  document.getElementById("modalBody").innerHTML = `
 
-    <p><b>Pasien:</b> ${escapeHTML(p.name)}</p>
+    <p><b>Nama Pasien:</b> ${escapeHTML(p.name)}</p>
 
-    <div class="field">
-      <label>Unggah File RM</label>
-      <input type="file" id="fileRM" accept=".pdf,.jpg,.jpeg,.png">
+    <p><b>Nomor RM:</b> ${escapeHTML(p.rm||"-")}</p>
+
+    <div class="file-box">
+
+      <div class="field">
+
+        <label>Unggah Berkas Rekam Medis</label>
+
+        <input
+          type="file"
+          id="fileRM"
+          accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+
+      </div>
+
+      <div id="fileName" class="file-name">
+        Memeriksa berkas...
+      </div>
+
+      <div id="fileActions" class="file-actions"></div>
+
     </div>
 
-    <p id="fileName">${escapeHTML(p.fileName||"Belum ada file")}</p>
+    <div class="field">
 
-    <label>
-      <input type="checkbox" id="confirmed"
-        ${p.fileConfirmed?"checked":""}>
-      File RM telah diperiksa dan dikonfirmasi
-    </label>
+      <label>
+        <input
+          type="checkbox"
+          id="confirmed"
+          ${p.fileConfirmed?"checked":""}>
+        File RM telah diperiksa dan dikonfirmasi
+      </label>
+
+    </div>
 
     <div class="notice">
-      Prototype hanya menyimpan nama file dan status konfirmasi.
-      File belum diunggah ke server.
+      Berkas disimpan pada penyimpanan browser menggunakan IndexedDB.
+      Format yang didukung: PDF, JPG, JPEG, dan PNG.
+      Maksimal ukuran file 10 MB.
     </div>
 
     <div class="modal-actions">
-      <button class="btn outline" onclick="closeModal()">Batal</button>
-      <button class="btn primary" onclick="saveFile('${p.id}')">Simpan</button>
+
+      <button
+        class="btn outline"
+        onclick="closeModal()">
+        Batal
+      </button>
+
+      <button
+        class="btn primary"
+        onclick="saveFile('${id}')">
+        Simpan File RM
+      </button>
+
     </div>
+
   `;
 
-  document.getElementById("fileRM").onchange=function() {
-    const file=this.files[0];
-    document.getElementById("fileName").textContent=
-      file?file.name:p.fileName||"Belum ada file";
+  document.getElementById("modalBg").classList.remove("hidden");
+
+  const input = document.getElementById("fileRM");
+
+  input.onchange = function() {
+
+    const file = this.files[0];
+
+    const name = document.getElementById("fileName");
+
+    if(!file) return;
+
+    name.textContent =
+      "File dipilih: "+file.name+
+      " ("+(file.size/1024/1024).toFixed(2)+" MB)";
+
   };
 
-  document.getElementById("modalBg").classList.remove("hidden");
+  try {
+
+    const stored = await getFileFromDB(id);
+
+    const name = document.getElementById("fileName");
+
+    if(!name) return;
+
+    if(stored) {
+
+      name.textContent =
+        "File tersimpan: "+stored.fileName;
+
+      document.getElementById("fileActions").innerHTML = `
+
+        <button
+          class="btn secondary"
+          onclick="openStoredFile('${id}')">
+          Buka File
+        </button>
+
+        <button
+          class="btn outline"
+          onclick="downloadStoredFile('${id}')">
+          Unduh File
+        </button>
+
+        <button
+          class="btn delete-btn"
+          onclick="deleteStoredFile('${id}')">
+          Hapus File
+        </button>
+
+      `;
+
+    } else {
+
+      name.textContent = "Belum ada file RM yang diunggah.";
+
+    }
+
+  } catch(error) {
+
+    console.error(error);
+
+    document.getElementById("fileName").textContent =
+      "Gagal membaca penyimpanan file.";
+
+  }
+
 }
 
-function saveFile(id) {
+// ========================================
+// 9. SIMPAN FILE RM
+// ========================================
 
-  const p=data.patients.find(x=>x.id===id);
+async function saveFile(id) {
+
+  const p = data.patients.find(x=>x.id===id);
+
   if(!p) return;
 
-  const file=document.getElementById("fileRM").files[0];
+  const file = document.getElementById("fileRM").files[0];
 
-  const oldName=p.fileName;
-  const oldStatus=p.fileConfirmed;
-  const oldUpdated=p.updated;
+  const confirmed = document.getElementById("confirmed").checked;
 
-  if(file) p.fileName=file.name;
+  if(file) {
 
-  p.fileConfirmed=document.getElementById("confirmed").checked;
-  p.updated=new Date().toISOString();
+    const allowedTypes = [
+      "application/pdf",
+      "image/jpeg",
+      "image/png"
+    ];
 
-  if(!save()) {
-    p.fileName=oldName;
-    p.fileConfirmed=oldStatus;
-    p.updated=oldUpdated;
+    if(!allowedTypes.includes(file.type)) {
+
+      alert("Format file harus PDF, JPG, JPEG, atau PNG.");
+      return;
+
+    }
+
+    if(file.size>10*1024*1024) {
+
+      alert("Ukuran file maksimal 10 MB.");
+      return;
+
+    }
+
+  }
+
+  try {
+
+    if(file) {
+
+      await saveFileToDB(id,file);
+
+      p.fileName = file.name;
+      p.fileType = file.type;
+      p.fileSize = file.size;
+
+    }
+
+    p.fileConfirmed = confirmed;
+    p.updated = new Date().toISOString();
+
+    if(!save()) return;
+
+    alert("File Rekam Medis berhasil disimpan!");
+
+    closeModal();
+    render();
+
+  } catch(error) {
+
+    console.error(error);
+
+    alert("Gagal menyimpan file RM: "+error.message);
+
+  }
+
+}
+
+// ========================================
+// 10. BUKA FILE RM
+// ========================================
+
+async function openStoredFile(id) {
+
+  try {
+
+    const stored = await getFileFromDB(id);
+
+    if(!stored) {
+      alert("File tidak ditemukan.");
+      return;
+    }
+
+    const url = URL.createObjectURL(stored.file);
+
+    const newWindow = window.open(url,"_blank");
+
+    if(!newWindow) {
+
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = stored.fileName;
+      link.click();
+
+    }
+
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+  } catch(error) {
+
+    alert("Gagal membuka file: "+error.message);
+
+  }
+
+}
+
+// ========================================
+// 11. UNDUH FILE RM
+// ========================================
+
+async function downloadStoredFile(id) {
+
+  try {
+
+    const stored = await getFileFromDB(id);
+
+    if(!stored) {
+      alert("File tidak ditemukan.");
+      return;
+    }
+
+    const url = URL.createObjectURL(stored.file);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = stored.fileName;
+
+    document.body.appendChild(link);
+
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+  } catch(error) {
+
+    alert("Gagal mengunduh file: "+error.message);
+
+  }
+
+}
+
+// ========================================
+// 12. HAPUS FILE RM
+// ========================================
+
+async function deleteStoredFile(id) {
+
+  if(!confirm("Apakah kamu yakin ingin menghapus file RM ini?")) {
     return;
   }
 
-  alert("Status File RM berhasil diperbarui!");
-  closeModal();
-  render();
+  try {
+
+    await removeFileFromDB(id);
+
+    const p = data.patients.find(x=>x.id===id);
+
+    if(p) {
+
+      p.fileName = "";
+      p.fileType = "";
+      p.fileSize = 0;
+      p.fileConfirmed = false;
+      p.updated = new Date().toISOString();
+
+      save();
+
+    }
+
+    alert("File RM berhasil dihapus.");
+
+    openFile(id);
+    render();
+
+  } catch(error) {
+
+    alert("Gagal menghapus file: "+error.message);
+
+  }
+
 }
 
-// =================================
-// 8. TUTUP MODAL
-// =================================
+// ========================================
+// 13. HAPUS PASIEN
+// ========================================
+
+async function deletePatient(id) {
+
+  const p = data.patients.find(x=>x.id===id);
+
+  if(!p) return;
+
+  if(!confirm(
+    "Apakah kamu yakin ingin menghapus data pasien "+p.name+"?"
+  )) return;
+
+  const oldPatients = [...data.patients];
+
+  const oldHistory = [...data.history];
+
+  data.patients = data.patients.filter(x=>x.id!==id);
+
+  data.history.unshift({
+
+    time:new Date().toISOString(),
+
+    patient:id,
+
+    action:"Penghapusan data pasien"
+
+  });
+
+  if(!save()) {
+
+    data.patients = oldPatients;
+    data.history = oldHistory;
+
+    return;
+
+  }
+
+  try {
+
+    await removeFileFromDB(id);
+
+  } catch(error) {
+
+    console.error("Penghapusan file RM:",error);
+
+  }
+
+  alert("Data pasien berhasil dihapus.");
+
+  render();
+
+}
+
+// ========================================
+// 14. TUTUP MODAL
+// ========================================
 
 function closeModal() {
-  document.getElementById("modalBg").classList.add("hidden");
+
+  document.getElementById("modalBg")
+    .classList.add("hidden");
+
 }
 
-// =================================
-// 9. TAMBAH BED
-// =================================
+// ========================================
+// 15. TAMBAH BED
+// ========================================
 
 function addBed() {
 
-  const id=Math.max(0,...data.beds.map(b=>b.id))+1;
+  const id = Math.max(
+    0,
+    ...data.beds.map(b=>Number(b.id))
+  )+1;
 
-  const newBed={
+  const newBed = {
+
     id:id,
+
     label:"Bed "+String(id).padStart(2,"0")
+
   };
 
   data.beds.push(newBed);
 
   if(!save()) {
-    data.beds=data.beds.filter(b=>b.id!==id);
+
+    data.beds = data.beds.filter(b=>b.id!==id);
+
     return;
+
   }
 
   render();
+
   alert("Bed baru berhasil ditambahkan!");
+
 }
 
-// =================================
-// 10. FUNGSI PENCARIAN
-// =================================
+// ========================================
+// 16. PENCARIAN
+// ========================================
 
 function normalizeText(value) {
-  return String(value??"").toLowerCase().trim();
+
+  return String(value??"")
+    .toLowerCase()
+    .trim();
+
 }
 
 function matchesSearchPatient(patient,query) {
 
   if(!query) return true;
 
-  const bed=getBed(Number(patient.bedId));
+  const bed = getBed(Number(patient.bedId));
 
-  const searchable=[
+  const searchable = [
+
     patient.name,
     patient.rm,
     patient.id,
     patient.bedId,
     bed?.label
+
   ];
 
   return searchable.some(value=>
     normalizeText(value).includes(query)
   );
+
 }
 
 function matchesSearchBed(bed,query,patient) {
 
   if(!query) return true;
 
-  const bedMatches=[
+  const bedMatches = [
+
     bed.label,
     bed.id,
     "bed "+bed.id,
     "bed "+String(bed.id).padStart(2,"0")
-  ].some(value=>normalizeText(value).includes(query));
 
-  const patientMatches=patient
+  ].some(value=>
+    normalizeText(value).includes(query)
+  );
+
+  const patientMatches = patient
     ?matchesSearchPatient(patient,query)
     :false;
 
   return bedMatches||patientMatches;
+
 }
 
-// =================================
-// 11. TAMPILKAN DASHBOARD
-// =================================
+// ========================================
+// 17. TAMPILKAN DASHBOARD
+// ========================================
 
 function render() {
 
-  const query=normalizeText(
+  const query = normalizeText(
     document.getElementById("search").value
   );
 
-  const filter=document.getElementById("filter").value;
+  const filter = document.getElementById("filter").value;
 
-  const patients=data.patients;
+  const patients = data.patients;
 
-  // Statistik tetap menghitung seluruh data
-  const filled=data.beds.filter(b=>getPatientBed(b.id)).length;
+  // STATISTIK
 
-  document.getElementById("total").textContent=patients.length;
-  document.getElementById("filled").textContent=filled;
-  document.getElementById("empty").textContent=data.beds.length-filled;
+  const filled = data.beds.filter(b=>
+    getPatientBed(b.id)
+  ).length;
 
-  document.getElementById("rmCount").textContent=
+  document.getElementById("total").textContent =
+    patients.length;
+
+  document.getElementById("filled").textContent =
+    filled;
+
+  document.getElementById("empty").textContent =
+    data.beds.length-filled;
+
+  document.getElementById("rmCount").textContent =
     patients.filter(p=>!p.fileConfirmed).length;
 
-  document.getElementById("examCount").textContent=
+  document.getElementById("examCount").textContent =
     patients.filter(p=>p.exam&&p.exam.trim()).length;
 
   ["P1","P2","P3","P4"].forEach(t=>{
-    document.getElementById("count"+t).textContent=
+
+    document.getElementById("count"+t).textContent =
       patients.filter(p=>p.triage===t).length;
+
   });
 
-  // ---------------------------------
   // FILTER PASIEN
-  // ---------------------------------
 
-  const filtered=patients.filter(p=>{
-    const matchSearch=matchesSearchPatient(p,query);
-    const matchTriage=!filter||p.triage===filter;
+  const filtered = patients.filter(p=>{
+
+    const matchSearch =
+      matchesSearchPatient(p,query);
+
+    const matchTriage =
+      !filter||p.triage===filter;
 
     return matchSearch&&matchTriage;
+
   });
 
+  const priority = {
+    P1:1,
+    P2:2,
+    P3:3,
+    P4:4
+  };
+
   filtered.sort((a,b)=>
-    ["P1","P2","P3","P4"].indexOf(a.triage)-
-    ["P1","P2","P3","P4"].indexOf(b.triage)
+    (priority[a.triage]||5)-(priority[b.triage]||5)
   );
 
-  // ---------------------------------
-  // FILTER PETA BED
-  // ---------------------------------
+  // PETA BED
 
-  const grid=document.getElementById("bedGrid");
-  grid.innerHTML="";
+  const grid = document.getElementById("bedGrid");
 
-  const filteredBeds=data.beds.filter(b=>{
+  grid.innerHTML = "";
 
-    const patient=getPatientBed(b.id);
+  const filteredBeds = data.beds.filter(b=>{
 
-    // Jika triase dipilih, bed harus berisi pasien dengan triase tersebut
+    const patient = getPatientBed(b.id);
+
     if(filter&&(!patient||patient.triage!==filter)) {
       return false;
     }
 
-    // Jika ada pencarian, tampilkan hanya bed yang cocok
-    // dengan nama, RM, ID pasien, atau nomor/label bed
     if(query&&!matchesSearchBed(b,query,patient)) {
       return false;
     }
 
     return true;
+
   });
 
   if(filteredBeds.length===0) {
-    grid.innerHTML=`
+
+    grid.innerHTML = `
+
       <div class="empty">
         Tidak ada bed yang sesuai dengan pencarian atau filter triase.
       </div>
+
     `;
+
   }
 
   filteredBeds.forEach(b=>{
 
-    const p=getPatientBed(b.id);
+    const p = getPatientBed(b.id);
 
-    const el=document.createElement("div");
+    const el = document.createElement("div");
 
-    el.className="bed"+
+    el.className =
+      "bed"+
       (p?" occupied":"")+
       (p&&p.triage==="P4"?" p4bed":"");
 
-    el.innerHTML=`
+    el.innerHTML = `
 
       <div class="bed-top">
-        <span class="bed-name">${escapeHTML(b.label)}</span>
+
+        <span class="bed-name">
+          ${escapeHTML(b.label)}
+        </span>
 
         <span class="bed-status ${p?p.triage.toLowerCase():""}">
+
           ${p?escapeHTML(p.triage):"Kosong"}
+
         </span>
+
       </div>
 
       <div class="bed-visual"></div>
 
       <div class="bed-patient">
+
         ${p?escapeHTML(p.name):"Belum ada pasien"}
+
       </div>
 
       ${p?`
+
         <div class="bed-info">
           RM: ${escapeHTML(p.rm||"-")}
         </div>
+
       `:""}
 
     `;
 
     if(p) {
-      el.style.cursor="pointer";
-      el.onclick=()=>openPatient(p.id);
+
+      el.style.cursor = "pointer";
+
+      el.onclick = ()=>openPatient(p.id);
+
     }
 
     grid.appendChild(el);
+
   });
 
-  // ---------------------------------
-  // TAMPILKAN DAFTAR PASIEN
-  // ---------------------------------
+  // DAFTAR PASIEN
 
-  const list=document.getElementById("patientList");
-  list.innerHTML="";
+  const list = document.getElementById("patientList");
+
+  list.innerHTML = "";
 
   if(filtered.length===0) {
-    list.innerHTML=`
+
+    list.innerHTML = `
+
       <div class="empty">
         Tidak ada pasien yang sesuai dengan pencarian atau filter triase.
       </div>
+
     `;
+
     return;
+
   }
 
   filtered.forEach((p,i)=>{
 
-    const card=document.createElement("div");
-    card.className="patient-card";
-    card.dataset.triage=p.triage;
+    const card = document.createElement("div");
 
-    const bed=p.bedId?getBed(Number(p.bedId)):null;
+    card.className = "patient-card";
 
-    card.innerHTML=`
+    card.dataset.triage = p.triage;
+
+    const bed = p.bedId
+      ?getBed(Number(p.bedId))
+      :null;
+
+    card.innerHTML = `
 
       <div class="patient-main">
 
         <div>
+
           <div class="patient-name">
+
             ${i+1}. ${escapeHTML(p.name)}
+
           </div>
 
           <div class="patient-meta">
+
             ${escapeHTML(p.sex||"-")},
             ${escapeHTML(p.age||"-")} tahun
+
             <br>
+
             No. RM: ${escapeHTML(p.rm||"-")}
+
           </div>
+
         </div>
 
         <div>
+
           <span class="tag ${p.triage.toLowerCase()}">
+
             ${escapeHTML(triageText(p.triage))}
+
           </span>
 
           <div class="patient-meta">
-            Bed: ${bed?escapeHTML(bed.label):"Belum ditempatkan"}
+
+            Bed:
+            ${bed?escapeHTML(bed.label):"Belum ditempatkan"}
+
           </div>
+
         </div>
 
         <div>
+
           <b style="font-size:12px">Waktu Masuk</b>
-          <div class="patient-meta">${formatDate(p.arrival)}</div>
+
+          <div class="patient-meta">
+            ${formatDate(p.arrival)}
+          </div>
 
           <b style="font-size:12px">Update Terakhir</b>
-          <div class="patient-meta">${formatDate(p.updated)}</div>
+
+          <div class="patient-meta">
+            ${formatDate(p.updated)}
+          </div>
+
         </div>
 
         <div class="patient-actions">
 
-          <button class="btn secondary"
+          <button
+            class="btn secondary"
             onclick="examination('${p.id}')">
             Pemeriksaan
           </button>
 
-          <button class="btn outline"
+          <button
+            class="btn outline"
             onclick="openFile('${p.id}')">
             File RM
           </button>
 
-          <button class="btn outline"
+          <button
+            class="btn outline"
             onclick="openPatient('${p.id}')">
             Edit
+          </button>
+
+          <button
+            class="btn delete-btn"
+            onclick="deletePatient('${p.id}')">
+            Hapus
           </button>
 
         </div>
@@ -1082,55 +1795,63 @@ function render() {
 
       <div class="patient-extra">
 
-        <span>Triase: ${escapeHTML(p.triage)}</span>
+        <span>
+          Triase: ${escapeHTML(p.triage)}
+        </span>
 
         <span>
           File RM:
-          ${p.fileConfirmed?"Terkonfirmasi":
-            p.fileName?"Menunggu konfirmasi":"Belum ada"}
+          ${p.fileConfirmed
+            ?"Terkonfirmasi"
+            :p.fileName
+              ?"Menunggu konfirmasi"
+              :"Belum ada"}
         </span>
 
         <span>
           Pemeriksaan:
-          ${p.exam&&p.exam.trim()?"Sudah dicatat":"Belum dicatat"}
+          ${p.exam&&p.exam.trim()
+            ?"Sudah dicatat"
+            :"Belum dicatat"}
         </span>
 
       </div>
+
     `;
 
     list.appendChild(card);
+
   });
+
 }
 
-// =================================
-// 12. NAVIGASI MENU
-// =================================
+// ========================================
+// 18. INISIALISASI
+// ========================================
 
-function showTab(tab,button) {
+async function initialize() {
 
-  document.querySelectorAll("nav button")
-    .forEach(b=>b.classList.remove("active"));
+  try {
 
-  button.classList.add("active");
+    await openDatabase();
 
-  const isRoom=tab==="ruangan";
+    render();
 
-  document.getElementById("ruangan")
-    .classList.toggle("hidden",!isRoom);
+  } catch(error) {
 
-  document.getElementById("other")
-    .classList.toggle("hidden",isRoom);
+    console.error(error);
 
-  document.getElementById("otherTitle").textContent=
-    button.textContent.trim();
+    alert(
+      "Database file RM tidak dapat dibuka. Coba jalankan dashboard melalui localhost atau Live Server."
+    );
+
+  }
+
 }
 
-// =================================
-// 13. INISIALISASI
-// =================================
-
-render();
+initialize();
 
 </script>
+
 </body>
 </html>
