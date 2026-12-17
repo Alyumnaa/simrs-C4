@@ -113,4 +113,37 @@ $('reset').onclick=()=>{
  applyFilters();
 };
 </script>
+<dialog id="detail" aria-labelledby="title">
+<h2 id="title">Detail kunjungan</h2><dl id="data"></dl>
+<form method="dialog"><button>Tutup</button></form>
+</dialog>
+<script>
+const fields=['Kunjungan','Pasien','Nomor RM','Masuk WIB','Ruangan awal','Ruangan terakhir','Status','Disposisi','Keluar WIB'];
+const values=r=>[r.id,r.name,r.rm,dateText(r.start),r.first,r.last,r.status,r.outcome,dateText(r.end)];
+document.querySelector('thead tr').insertAdjacentHTML('beforeend','<th>Aksi</th>');
+columns=7;
+detailCell=r=>`<td><button data-id="${r.id}" aria-label="Detail ${r.id}">Detail</button></td>`;
+document.querySelector('tbody').onclick=e=>{
+ const r=rows.find(r=>r.id===e.target.dataset.id);
+ if(!r)return;
+ $('data').replaceChildren();
+ values(r).forEach((v,i)=>{
+  const term=document.createElement('dt'),desc=document.createElement('dd');
+  term.textContent=fields[i];desc.textContent=v;
+  $('data').append(term,desc);
+ });
+ $('detail').showModal();
+};
+$('tools').insertAdjacentHTML('beforeend','<button id="csv" class="primary">Unduh CSV</button>');
+$('csv').onclick=()=>{
+ if(!filtered.length){alert('Tidak ada hasil untuk diunduh.');return}
+ const quote=v=>'"'+v.replaceAll('"','""')+'"';
+ const csv=[fields,...filtered.map(values)].map(row=>row.map(quote).join(',')).join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+ a.download='histori-igd.csv';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+render();
+</script>
 </html>
