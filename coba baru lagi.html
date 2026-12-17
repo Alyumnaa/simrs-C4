@@ -8,12 +8,12 @@
 
 <style>
 :root {
-  --sage:#829985;
-  --dark:#526b59;
-  --light:#edf3ec;
-  --bg:#f4f6f3;
-  --text:#344239;
-  --line:#e1e8e0;
+  --sage:#789386;
+  --dark:#3f6656;
+  --light:#eaf2ee;
+  --bg:#f3f7f5;
+  --text:#304139;
+  --line:#dce7e1;
   --red:#d94d4d;
   --yellow:#d6a12f;
   --green:#57966a;
@@ -31,6 +31,10 @@ body {
 
 button,input,select,textarea {font:inherit}
 button {cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:3px solid #a9c5b7;
+  outline-offset:2px;
+}
 
 header {
   background:white;
@@ -107,6 +111,7 @@ main {
   border:1px solid var(--line);
   padding:15px;
   border-radius:8px;
+  box-shadow:0 2px 8px #3041390a;
 }
 
 .stat small {color:#78847b}
@@ -171,6 +176,12 @@ main {
   border-radius:8px;
   background:#f8faf7;
   min-height:130px;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+
+.bed:hover {
+  transform:translateY(-2px);
+  box-shadow:0 5px 14px #30413914;
 }
 
 .bed.occupied {
@@ -237,6 +248,7 @@ main {
   border-left:5px solid var(--sage);
   padding:16px;
   border-radius:8px;
+  box-shadow:0 2px 8px #3041390a;
 }
 
 .patient-card[data-triage="P1"] {border-left-color:var(--red)}
