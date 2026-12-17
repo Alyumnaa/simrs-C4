@@ -191,3 +191,11 @@ td:first-child { color: #98a3b2; }
   .detail-list > div { align-items: flex-start; flex-direction: column; gap: 5px; }
   .detail-list strong { text-align: left; }
 }
+button {
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
