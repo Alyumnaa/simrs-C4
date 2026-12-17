@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uji fungsi • Log Book Ambulans</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f1f5f6;color:#162e3b;font:16px/1.5 system-ui;margin:0}
+main{max-width:990px;margin:auto;padding:24px 16px}
+header{background:#123b38;color:white;border-radius:18px;padding:28px}
+small{font-weight:700;letter-spacing:2px;color:#99e8cb}
+h1{line-height:1.15;margin:14px 0}p{margin:6px 0}
+nav,section{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;align-items:center}
+section b{background:white;padding:12px;border-radius:10px;flex:auto;text-align:center}
+section b:nth-child(2){color:#017153}section b:nth-child(3){color:#ae3228}
+button,select,input{padding:10px;border:1px solid #b0c1c8;border-radius:8px;background:white;color:inherit;font:inherit;max-width:100%}
+button{cursor:pointer}button:hover{border-color:#146252}
+#save{background:#146252;color:white}
+article{background:white;border:1px solid #d9e4e7;border-radius:12px;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:1fr 200px;gap:14px}
+aside{display:grid;gap:8px;align-content:center;min-width:0}
+strong{color:#126655;font-size:14px}
+progress{width:100%;accent-color:#16805f}
+ @media screen{output{display:none}}output{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:620px){article{grid-template-columns:1fr}}
+@media print{nav,button,input,progress,footer{display:none}article[hidden],article{display:block!important;break-inside:avoid}header,small{background:white;color:black}select{border:none;padding:0}body{font-size:12px}}
+</style>
+<main>
+<header><small>SIMRS &nbsp; / &nbsp; IGD &nbsp; / &nbsp; UJI MANUAL</small>
+<h1>Log Book Ambulans</h1>
+<p>Buka prototipe di tab lain. Jalankan tiap langkah dengan data rekaan, lalu catat hasil yang kamu amati. Pilih “Di luar lingkup” jika fiturnya tidak termasuk versi yang diuji.</p></header>
+<section aria-live="polite"></section>
+<progress value="0" max="18" aria-label="Jumlah kasus yang sudah diuji"></progress>
+<nav>
+<select id="filter" aria-label="Filter hasil"><option>Semua hasil</option></select>
+<button id="save">Unduh CSV</button>
+<button onclick="window.print()">Cetak semua</button>
+<button id="reset">Kosongkan hasil</button>
+</nav>
+<div id="list"></div>
+<footer>Hasil hanya tersimpan selama halaman terbuka. Unduh CSV sebelum menutup atau memuat ulang. Jangan tulis identitas pasien.</footer>
+</main>
+<script>
+const tests=[
+ ['Dashboard','Buka Log Book dan hitung baris tanpa waktu kepastian.','Angka Menunggu kepastian sesuai dengan jumlah yang dihitung pada periode aktif.'],
+ ['Panggilan baru','Simpan panggilan hari ini pukul 08.00 tanpa kepastian berangkat.','Satu baris muncul dengan waktu kepastian belum terisi.'],
+ ['Detail','Buka Detail pada panggilan 08.00.','Tanggal, waktu dan pemohon sama dengan isian awal.'],
+ ['Konfirmasi','Edit panggilan 08.00 dan isi kepastian 08.15 pada tanggal yang sama.','Baris yang sama diperbarui. Jumlah menunggu berkurang satu.'],
+ ['Urutan waktu','Coba isi kepastian 07.59 untuk telepon 08.00 di hari yang sama.','Form menjelaskan kesalahan dan data sebelumnya tetap utuh.'],
+ ['Lintas hari','Catat telepon kemarin 23.55 dan kepastian hari ini 00.05.','Sistem menerima dua waktu berurutan meskipun tanggal berbeda.'],
+ ['Isian wajib','Kosongkan waktu telepon lalu tekan Simpan.','Ada pesan pada isian wajib dan tidak ada baris baru.'],
+ ['Batal edit','Ubah waktu pada satu catatan lalu tekan Batal.','Saat Detail dibuka ulang, nilai awal tetap tersimpan.'],
+ ['Klik ganda','Klik Simpan dua kali dengan cepat pada satu panggilan baru.','Hanya satu catatan dibuat.'],
+ ['Batas tanggal','Pilih tanggal mulai dan akhir yang sama dengan tanggal panggilan 08.00.','Panggilan itu tampil dan panggilan hari lain tidak tampil.'],
+ ['Rentang terbalik','Pilih tanggal akhir sebelum tanggal mulai.','Pengguna mendapat petunjuk untuk memperbaiki tanggal.'],
+ ['Hasil kosong','Pilih tanggal tanpa panggilan.','Tabel menampilkan kondisi kosong dan jumlah panggilan pada rentang itu nol.'],
+ ['Atur ulang','Klik Atur ulang setelah memakai filter tanggal.','Periode awal dan ringkasan yang sesuai muncul kembali.'],
+ ['DRM 80','Buka Form Permintaan Ambulans dari Log Book.','Form yang sesuai terbuka dan pengguna bisa kembali ke daftar.'],
+ ['Cetak','Buka pratinjau cetak formulir DRM 80 pada kertas A4.','Judul, isian dan area tanda tangan terbaca tanpa terpotong.'],
+ ['Keyboard','Gunakan Tab untuk menuju Tambah Data dan tekan Enter.','Fokus terlihat dan formulir dapat dibuka tanpa mouse.'],
+ ['Layar sempit','Buka halaman pada lebar 390 piksel lalu coba Detail dan Edit.','Tombol dapat dijangkau dan tabel tidak menutupi kontrol lain.'],
+ ['Penyimpanan','Jika versi mendukung penyimpanan permanen, muat ulang setelah mengedit.','Perubahan tersimpan dan tidak ada baris ganda.']
+];
+const statuses=['Belum diuji','Lulus','Gagal','Terhambat','Di luar lingkup'];
+const get=id=>document.getElementById(id);
+const filter=get('filter');
+statuses.forEach(s=>filter.add(new Option(s)));
+const rows=tests.map(([title,step,expected],i)=>{
+ const id='AMB-'+String(i+1).padStart(2,'0');
+ const item=document.createElement('article');
+ item.innerHTML='<div><strong>'+id+' · '+title+'</strong><p>'+step+'</p><p><b>Harapan</b> '+expected+'</p></div><aside><select aria-label="Hasil '+id+'"></select><input placeholder="Catatan aktual" aria-label="Catatan '+id+'"><output></output></aside>';
+ get('list').append(item);
+ const status=item.querySelector('select'),note=item.querySelector('input');
+ statuses.forEach(s=>status.add(new Option(s)));
+ status.onchange=refresh;
+ note.oninput=()=>item.querySelector('output').textContent=note.value;
+ return {item,status,note,id};
+});
+function refresh(){
+ const count=statuses.map(s=>rows.filter(r=>r.status.value===s).length);
+ document.querySelector('section').innerHTML=count.map((n,i)=>'<b>'+statuses[i]+' · '+n+'</b>').join('');
+ const bar=document.querySelector('progress');
+ bar.max=rows.length-count[4]||1;
+ bar.value=count[1]+count[2];
+ rows.forEach(r=>r.item.hidden=filter.selectedIndex>0&&r.status.value!==filter.value);
+}
+filter.onchange=refresh;
+get('reset').onclick=()=>{
+ if(!confirm('Kosongkan seluruh hasil dan catatan?'))return;
+ rows.forEach(r=>{r.status.selectedIndex=0;r.note.value='';r.note.oninput()});
+ filter.selectedIndex=0;refresh();
+};
+get('save').onclick=()=>{
+ const data=[['ID','Fitur','Langkah','Harapan','Hasil','Catatan'],...rows.map((r,i)=>[r.id,...tests[i],r.status.value,r.note.value])];
+ const quote=s=>'"'+(/^\s*[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"';
+ const csv=data.map(row=>row.map(quote).join(',')).join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+ a.download='hasil-uji-ambulans.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+refresh();
+</script></html>
