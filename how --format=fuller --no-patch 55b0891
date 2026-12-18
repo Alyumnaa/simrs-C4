@@ -1,0 +1,13 @@
+[33mcommit 55b0891c2650e7047c88d6a73ef549980ae53739[m
+Author: Devona Callista <devonaac81@gmail.com>
+Date:   Tue Dec 15 15:35:03 2026 +0700
+
+    Menambahkan kodingan bagian saya
+
+ antrian-igd.html            | 209 [32m++++++++++++++++++++++++++++++++++++++++++++[m
+ index.html                  | 138 [32m+++++++++++++++++++++++++++++[m
+ nomor-antrian.html          | 135 [32m++++++++++++++++++++++++++++[m
+ panggilan-serah-terima.html | 167 [32m+++++++++++++++++++++++++++++++++++[m
+ resusitasi.html             | 136 [32m++++++++++++++++++++++++++++[m
+ simrs-C4                    |   1 [32m+[m
+ 6 files changed, 786 insertions(+)
